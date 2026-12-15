@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join, dirname, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "3.6.0";
+const VERSION = "3.6.1";
 const H = dirname(fileURLToPath(import.meta.url));
 const S = f => readFileSync(join(H, "src", f), "utf8");
 const old = S("helpers.js");
@@ -35,9 +35,9 @@ const _UD = {% if user %}{% set _ust = user.status.value if (user.status and use
   'used_traffic': user.used_traffic,
   'lifetime_used_traffic': user.lifetime_used_traffic,
   'data_limit': user.data_limit,
-  'expire': user.expire.isoformat() if user.expire else None,
-  'online_at': user.online_at.isoformat() if user.online_at else None,
-  'created_at': user.created_at.isoformat() if user.created_at else None
+  'expire': ((user.expire.isoformat() if user.expire.isoformat is defined else (user.expire|string)) if user.expire else None),
+  'online_at': ((user.online_at.isoformat() if user.online_at.isoformat is defined else (user.online_at|string)) if user.online_at else None),
+  'created_at': ((user.created_at.isoformat() if user.created_at.isoformat is defined else (user.created_at|string)) if user.created_at else None)
 } %}{{ user_data | tojson | safe }}{% else %}null{% endif %};
 const _LINKS = {% if links is defined %}{{ links | tojson | safe }}{% else %}[]{% endif %};
 {% set _apps = [] %}{% if apps is defined %}{% for a in apps %}{% set _dls = [] %}{% for d in (a.download_links or []) %}{% set _ = _dls.append({'name': d.name, 'url': d.url, 'language': (d.language.value if d.language.value is defined else (d.language|string))}) %}{% endfor %}{% set _ = _apps.append({'name': a.name, 'platform': (a.platform.value if a.platform.value is defined else (a.platform|string)), 'icon_url': a.icon_url or '', 'import_url': a.import_url or '', 'description': a.description or {}, 'recommended': a.recommended, 'download_links': _dls}) %}{% endfor %}{% endif %}
@@ -101,6 +101,7 @@ function page(title, data) {
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark light"/>
+<meta name="theme-color" content="#020617"/>
 <!-- NexusNet-Sub v${VERSION} -->
 <link rel="icon" href="${FAV}"/>
 <title>${title}</title>

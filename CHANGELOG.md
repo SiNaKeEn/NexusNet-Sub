@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.1
+- **PasarGuard page no longer shows Upload/Download**: PasarGuard reports one total number only. The four stat cells are now Used · Remaining · Used % · Remaining % (safe for old `pgcells=xui` configs), so no fake “Uploaded —” cell appears.
+- **Text fixes (Persian)**: more formal/consistent headlines and warnings (“حجم تمام شده؛ وقت تمدید است”, “{p}٪ از حجم باقی مانده”, “درصد مصرف / درصد مانده”).
+- **Recommended apps tag is localized** (پیشنهادی / Recommended) instead of hard-coded `REC`.
+- **Safer app description parsing** when a panel app sends a plain string instead of a `{fa, en}` object.
+- **Safer PasarGuard date fields**: if `expire`, `online_at` or `created_at` arrives as text/number instead of a datetime, the template no longer fails; it passes the value through as-is.
+- **Layout & motion polish**: notice bar text wraps cleanly with the “More” link, hero badge wraps on narrow screens, primary stat cell gets an accent glow, app groups animate in with a short stagger, theme switches fade, and mobile browsers get a live `theme-color`.
+
 ## 3.6.0
 - **PasarGuard apps now come from the panel**: reads `Settings → Subscription → Applications` (`apps`), including name, icon URL, Persian/English description, Install download link and one-tap Add link. Recommended apps are starred and shown first. The built-in list is used only when the panel has no apps.
 - **Fixed empty configs on PasarGuard**: if the panel sends no `links`, the theme automatically fetches `<sub-url>/links` (same origin) and renders the configs. If that is disabled too, it shows a clear hint with Retry and Copy sub link buttons instead of an empty box.

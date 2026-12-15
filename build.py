@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build xui-nexusnet.html and pasarguard-nexusnet.html from src/. Usage: python3 build.py"""
 import re,os,sys
-VERSION="3.6.0"
+VERSION="3.6.1"
 H=os.path.dirname(os.path.abspath(__file__));S=lambda f:open(os.path.join(H,"src",f),encoding="utf8").read()
 OLD=os.path.join(H,"src","helpers.js")  # extracted helper blocks (jalali, apps, host parsing)
 old=open(OLD,encoding="utf8").read()
@@ -26,9 +26,9 @@ const _UD = {% if user %}{% set _ust = user.status.value if (user.status and use
   'used_traffic': user.used_traffic,
   'lifetime_used_traffic': user.lifetime_used_traffic,
   'data_limit': user.data_limit,
-  'expire': user.expire.isoformat() if user.expire else None,
-  'online_at': user.online_at.isoformat() if user.online_at else None,
-  'created_at': user.created_at.isoformat() if user.created_at else None
+  'expire': ((user.expire.isoformat() if user.expire.isoformat is defined else (user.expire|string)) if user.expire else None),
+  'online_at': ((user.online_at.isoformat() if user.online_at.isoformat is defined else (user.online_at|string)) if user.online_at else None),
+  'created_at': ((user.created_at.isoformat() if user.created_at.isoformat is defined else (user.created_at|string)) if user.created_at else None)
 } %}{{ user_data | tojson | safe }}{% else %}null{% endif %};
 const _LINKS = {% if links is defined %}{{ links | tojson | safe }}{% else %}[]{% endif %};
 {% set _apps = [] %}{% if apps is defined %}{% for a in apps %}{% set _dls = [] %}{% for d in (a.download_links or []) %}{% set _ = _dls.append({'name': d.name, 'url': d.url, 'language': (d.language.value if d.language.value is defined else (d.language|string))}) %}{% endfor %}{% set _ = _apps.append({'name': a.name, 'platform': (a.platform.value if a.platform.value is defined else (a.platform|string)), 'icon_url': a.icon_url or '', 'import_url': a.import_url or '', 'description': a.description or {}, 'recommended': a.recommended, 'download_links': _dls}) %}{% endfor %}{% endif %}
@@ -62,7 +62,7 @@ body=re.sub(r"\[\[i:([a-z0-9-]+)\]\]",lambda m:'<svg class="i" aria-hidden="true
 def page(title,data):
     js=S("main.js").replace("/*@@DATA@@*/",data).replace("/*@@JALALI@@*/",blk("JALALI")).replace("/*@@APPS@@*/",blk("APPS")).replace("/*@@HOSTX@@*/",blk("HOSTX")).replace("/*@@APP_ICONS@@*/",_app_icons())
     return ('<!DOCTYPE html>\n<html lang="fa" dir="rtl" data-theme="dark">\n<head>\n<meta charset="UTF-8"/>\n'
-      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>\n<meta name="color-scheme" content="dark light"/>\n'
+      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>\n<meta name="color-scheme" content="dark light"/>\n<meta name="theme-color" content="#020617"/>\n'
       '<!-- NexusNet-Sub v%s -->\n<link rel="icon" href="%s"/>\n<title>%s</title>\n<style>\n%s\n</style>\n</head>\n<body>\n%s\n<script>\n%s\n</script>\n<script>\n%s\n%s\n</script>\n</body>\n</html>\n')%(VERSION,FAV,title,css,body,qr,FONT,js)
 def _app_icons():
     import glob,base64,io

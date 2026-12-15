@@ -2,7 +2,7 @@
 # NexusNet Sub Manager — install, brand and maintain the NexusNet subscription themes
 # for 3x-ui (Sanaei) and PasarGuard.   https://github.com/SiNaKeEn/NexusNet-Sub
 set -uo pipefail
-VERSION="3.6.0"
+VERSION="3.6.1"
 REF="${NXT_REF:-Themes}"
 BUNDLE_DIR="${NXT_LIB:-/usr/local/share/nxt-sub}"
 REFS=()
@@ -65,16 +65,16 @@ declare -A DESC=(
   [logo]="https:// image (PNG/SVG/WebP, square) shown next to the title"
   [lang]="Language for first-time visitors: fa or en (visitors can still switch)"
   [theme]="First-visit theme: auto (follow phone), dark or light"
-  [pgcells]="xui = same four labels as 3x-ui (PasarGuard sends one total number) · simple = Used / Left / Used% / Left%")
+  [pgcells]="PasarGuard stat cells: simple = Used · Left · Used % · Left % (default; PasarGuard does not report Upload/Download separately)")
 
 reset_cfg_vars(){ PROFILE_TITLE=""; TELEGRAM_BOT=""; SUPPORT_URL=""; RENEW_URL=""; CHANNEL_URL=""; NOTICE=""; FOOTER=""
-  ACCENT=""; LOGO_URL=""; LANG_DEFAULT="fa"; THEME_DEFAULT="auto"; PG_CELLS="xui"; }
+  ACCENT=""; LOGO_URL=""; LANG_DEFAULT="fa"; THEME_DEFAULT="auto"; PG_CELLS="simple"; }
 load_cfg(){ reset_cfg_vars
   # shellcheck disable=SC1090
   [[ -f "$CFG_FILE" ]] && source "$CFG_FILE" 2>/dev/null
   [[ "$LANG_DEFAULT" =~ ^(fa|en)$ ]] || LANG_DEFAULT="fa"
   [[ "$THEME_DEFAULT" =~ ^(auto|dark|light)$ ]] || THEME_DEFAULT="auto"
-  [[ "$PG_CELLS" =~ ^(xui|simple)$ ]] || PG_CELLS="xui"; return 0; }
+  [[ "$PG_CELLS" =~ ^(xui|simple)$ ]] || PG_CELLS="simple"; return 0; }
 save_cfg(){ mkdir -p "$CFG_DIR"; local k old; old="$(umask)"; umask 077
   { echo "# nxt-sub ${VERSION} — managed by nxt-sub, edit with: sudo nxt-sub"
     for k in "${KEYS[@]}"; do printf '%s=%q\n' "${VAR[$k]}" "${!VAR[$k]}"; done; } > "$CFG_FILE"
@@ -186,7 +186,7 @@ edit_key(){ local k="$1" var v=""; var="${VAR[$k]}"
   echo; echo -e "  ${W}${LABEL[$k]}${N}"; echo -e "  ${M}${DESC[$k]}${N}"
   load_cfg; local cur="${!var}"; [[ -n "$cur" ]] && echo -e "  current: ${C}${cur}${N}"
   case "$k" in
-    lang)    v="$(pick lang fa en)";; theme) v="$(pick theme auto dark light)";; pgcells) v="$(pick pgcells xui simple)";;
+    lang)    v="$(pick lang fa en)";; theme) v="$(pick theme auto dark light)";; pgcells) v="$(pick pgcells simple xui)";;
     *)       v="$(ask "  new value [Enter=keep, -=clear]: ")"; [[ "$v" == "-" ]] && v="__CLEAR__";;
   esac
   [[ -z "$v" ]] && { info "unchanged"; return 0; }; [[ "$v" == "__CLEAR__" ]] && v=""
