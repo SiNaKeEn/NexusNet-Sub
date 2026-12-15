@@ -1,4 +1,3 @@
-[Uploading README.md…]()
 <div align="center">
 
 <img src="docs/banner.png" alt="NexusNet Sub" width="100%">

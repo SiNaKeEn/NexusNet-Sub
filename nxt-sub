@@ -2,9 +2,14 @@
 # NexusNet Sub Manager — install, brand and maintain the NexusNet subscription themes
 # for 3x-ui (Sanaei) and PasarGuard.   https://github.com/SiNaKeEn/NexusNet-Sub
 set -uo pipefail
-VERSION="3.5.0"
+VERSION="3.6.0"
 REF="${NXT_REF:-Themes}"
-BASE="${NXT_BASE:-https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/${REF}}"
+BUNDLE_DIR="${NXT_LIB:-/usr/local/share/nxt-sub}"
+REFS=()
+if [[ -n "${NXT_BASE:-}" ]]; then REFS=("${NXT_BASE%/}")
+elif [[ -n "${NXT_REF:-}" ]]; then REFS=("https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/${NXT_REF}")
+else REFS=("https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/Themes" "https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/Template" "https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/main" "https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/master"); fi
+BASE="${REFS[0]}"; ACTIVE_BASE="$BASE"
 
 XUI_DIR="${NXT_XUI_DIR:-/etc/x-ui/sub}";          XUI_FILE="${XUI_DIR}/sub.html"
 PG_ENV="${PG_ENV:-/opt/pasarguard/.env}";          PG_DEFAULT_TPL="${NXT_PG_TPL:-/var/lib/pasarguard/templates}"
@@ -104,28 +109,38 @@ inject_theme(){ local file="$1"; load_cfg; [[ -f "$file" ]] || return 1
   tmp="$(mktemp)"
   NXT_JSON="$json" awk 'BEGIN{j=ENVIRON["NXT_JSON"]} /\/\*NXT_CFG_BEGIN\*\//{print;print "const CONFIG=" j ";";skip=1;next} /\/\*NXT_CFG_END\*\//{skip=0} !skip{print}' "$file" > "$tmp"
   grep -q 'const CONFIG=' "$tmp" || { rm -f "$tmp"; warn "inject failed for $file (not a NexusNet theme?)"; return 1; }
-  cat "$tmp" > "$file"; rm -f "$tmp"; }
+  cat "$tmp" > "$file" || { rm -f "$tmp"; warn "could not write $file"; return 1; }; rm -f "$tmp"; }
 
 # ───────────────────────── network / files ─────────────────────────
 fetch(){ if command -v curl >/dev/null 2>&1; then curl -fsSL --retry 3 --connect-timeout 15 --max-time 90 "$1" -o "$2"
   elif command -v wget >/dev/null 2>&1; then wget -q -T 90 -O "$2" "$1"; else die "curl or wget required"; fi; }
-verify_sum(){ local sums want got; sums="$(mktemp)"
-  if fetch "${BASE}/SHA256SUMS" "$sums" 2>/dev/null && command -v sha256sum >/dev/null 2>&1; then
-    want="$(awk -v n="$2" '$2==n||$2=="*"n{print $1;exit}' "$sums")"; got="$(sha256sum "$1" | awk '{print $1}')"; rm -f "$sums"
-    [[ -z "$want" ]] && { info "no checksum listed for $2"; return 0; }
-    [[ "$want" == "$got" ]] || { echo -e "${R}✖ checksum mismatch: $2${N}" >&2; return 1; }; ok "checksum verified ($2)"
+verify_sum(){ local file="$1" name="$2" base="${3:-$ACTIVE_BASE}" sums want got; sums="$(mktemp)"
+  if fetch "${base}/SHA256SUMS" "$sums" 2>/dev/null && command -v sha256sum >/dev/null 2>&1; then
+    want="$(awk -v n="$name" '$2==n||$2=="*"n{print $1;exit}' "$sums")"; got="$(sha256sum "$file" | awk '{print $1}')"; rm -f "$sums"
+    [[ -z "$want" ]] && { info "no checksum listed for $name"; return 0; }
+    [[ "$want" == "$got" ]] || { echo -e "${R}✖ checksum mismatch: $name${N}" >&2; return 1; }; ok "checksum verified ($name)"
   else rm -f "$sums"; info "SHA256SUMS not available — skipped"; fi; }
-get_theme(){ local tmp; tmp="$(mktemp)"; THEME_TMP=""
+get_theme(){ local tmp; tmp="$(mktemp)"; THEME_TMP=""; ACTIVE_BASE="$BASE"
   if [[ -n "$LOCAL_FILE" ]]; then [[ -f "$LOCAL_FILE" ]] || die "file not found: $LOCAL_FILE"; cp -f "$LOCAL_FILE" "$tmp"; info "using local file $LOCAL_FILE"
-  else info "downloading $1  ${M}(ref: $REF)${N}"; fetch "${BASE}/$1" "$tmp" || { rm -f "$tmp"; die "download failed — check network, or use: --file ./$1"; }
-       verify_sum "$tmp" "$1" || { rm -f "$tmp"; exit 1; }; fi
+  else local bundled="${BUNDLE_DIR}/$1" got=0 b
+       info "downloading $1  ${M}(ref: $REF)${N}"
+       for b in "${REFS[@]}"; do
+         if fetch "$b/$1" "$tmp" 2>/dev/null && [[ -s "$tmp" ]]; then ACTIVE_BASE="$b"; got=1; break; fi
+         : > "$tmp"
+       done
+       if (( got == 0 )); then
+         if [[ -f "$bundled" ]]; then warn "download failed — using bundled copy of $1"; cp -f "$bundled" "$tmp"; got=2
+         else rm -f "$tmp"; die "download failed — check network, or use:  nxt-sub install ... --file ./$1"; fi
+       fi
+       if (( got == 1 )); then verify_sum "$tmp" "$1" "$ACTIVE_BASE" || { rm -f "$tmp"; exit 1; }
+       else info "using bundled file (checksum skipped)"; fi; fi
   [[ -s "$tmp" ]] || { rm -f "$tmp"; die "empty file"; }
   grep -q "$MARK" "$tmp" || { rm -f "$tmp"; die "not a NexusNet theme file"; }
   THEME_TMP="$tmp"; }
 backup(){ local f="$1"; [[ -f "$f" ]] || return 0; cp -a "$f" "${f}.bak.$(date +%Y%m%d%H%M%S)"; ok "backup saved"
   ls -1t "${f}".bak.* 2>/dev/null | tail -n +4 | xargs -r rm -f; }
 place(){ local src="$1" dest="$2"; [[ -f "$src" ]] || die "temp file missing"; mkdir -p "$(dirname "$dest")"; backup "$dest"
-  install -m 644 "$src" "$dest"; rm -f "$src"; inject_theme "$dest"; ok "installed ${W}$dest${N} ($(wc -c <"$dest") bytes)"; }
+  install -m 644 "$src" "$dest" || die "could not write $dest"; rm -f "$src"; inject_theme "$dest" || die "could not inject settings into $dest"; ok "installed ${W}$dest${N} ($(wc -c <"$dest") bytes)"; }
 
 # ───────────────────────── panels ─────────────────────────
 theme_ver(){ [[ -f "$1" ]] && grep -o 'NexusNet-Sub v[0-9.]*' "$1" 2>/dev/null | head -1 | sed 's/NexusNet-Sub //'; return 0; }
@@ -144,7 +159,9 @@ install_pg(){ local f; f="$(pg_file)"; get_theme pasarguard-nexusnet.html; place
   if [[ -f "$PG_ENV" ]]; then
     [[ -n "$(env_get CUSTOM_TEMPLATES_DIRECTORY)" ]] || { echo "CUSTOM_TEMPLATES_DIRECTORY=\"$(pg_tpl_dir)/\"" >> "$PG_ENV"; ok "added CUSTOM_TEMPLATES_DIRECTORY to $PG_ENV"; }
     local cur; cur="$(env_get SUBSCRIPTION_PAGE_TEMPLATE)"
-    if [[ -n "$cur" && "$cur" != "subscription/index.html" ]]; then
+    if [[ -z "$cur" ]]; then
+      echo "SUBSCRIPTION_PAGE_TEMPLATE=\"subscription/index.html\"" >> "$PG_ENV"; ok "added SUBSCRIPTION_PAGE_TEMPLATE to $PG_ENV"
+    elif [[ "$cur" != "subscription/index.html" ]]; then
       warn "SUBSCRIPTION_PAGE_TEMPLATE is '$cur' (the theme lives in subscription/index.html)"
       confirm "  Point it to subscription/index.html?" && { backup "$PG_ENV"; env_set SUBSCRIPTION_PAGE_TEMPLATE "subscription/index.html"; ok "updated"; }
     fi
@@ -204,7 +221,7 @@ uninstall_menu(){ echo -e "\n  ${W}Uninstall${N}\n   ${B}1${N}) 3x-ui theme   ${
   local c f; c="$(ask "  ➜ ")"; f="$(pg_file)"
   case "$c" in 1) confirm "  Remove 3x-ui theme?" && rm_theme "$XUI_FILE";; 2) confirm "  Remove PasarGuard theme?" && rm_theme "$f";;
     3) confirm "  Remove both themes?" && { rm_theme "$XUI_FILE"; rm_theme "$f"; };;
-    4) confirm "  Remove EVERYTHING (backups are kept)?" && { rm -f "$XUI_FILE" "$f" /usr/local/bin/nxt-sub /usr/bin/nxt-sub; rm -rf "$CFG_DIR"; ok "all removed"; exit 0; };; esac; return 0; }
+    4) confirm "  Remove EVERYTHING (backups are kept)?" && { rm -f "$XUI_FILE" "$f" /usr/local/bin/nxt-sub /usr/bin/nxt-sub; rm -rf "$CFG_DIR" "$BUNDLE_DIR"; ok "all removed"; exit 0; };; esac; return 0; }
 doctor(){ local bad=0 f v perm
   chk(){ if [[ "$1" == ok ]]; then echo -e "  ${G}✔${N} $2"; elif [[ "$1" == warn ]]; then echo -e "  ${Y}!${N} $2"; else echo -e "  ${R}✖${N} $2"; bad=$((bad+1)); fi; }
   echo -e "\n  ${W}Doctor${N}\n"; hr
@@ -227,28 +244,40 @@ doctor(){ local bad=0 f v perm
     perm="$(stat -c %a "$f")"; if [[ "$perm" =~ ^6[04][04]$ ]]; then chk ok "file permissions $perm"; else chk warn "unusual permissions $perm  (a container may not read it: chmod 644)"; fi
   else chk warn "theme not installed"; fi
   echo -e "\n  ${B}nxt-sub${N}"; if [[ -f "$CFG_FILE" ]]; then chk ok "settings file $CFG_FILE"; else chk warn "no settings yet (defaults)"; fi
-  if command -v curl >/dev/null 2>&1; then if curl -fsI --connect-timeout 4 --max-time 6 "${BASE}/nxt-sub" >/dev/null 2>&1; then chk ok "repository reachable (ref $REF)"; else chk warn "repository not reachable — use  --file  for offline install"; fi; fi
+  if command -v curl >/dev/null 2>&1; then local reach=0 b; for b in "${REFS[@]}"; do if curl -fsI --connect-timeout 4 --max-time 6 "$b/nxt-sub" >/dev/null 2>&1; then reach=1; ACTIVE_BASE="$b"; break; fi; done
+    if (( reach )); then chk ok "repository reachable (${ACTIVE_BASE##*/})"; else chk warn "repository not reachable — use --file or bundled files for offline install"; fi; fi
+  if [[ -f "${BUNDLE_DIR}/xui-nexusnet.html" || -f "${BUNDLE_DIR}/pasarguard-nexusnet.html" ]]; then chk ok "bundled themes available at $BUNDLE_DIR"; fi
   hr; if (( bad )); then echo -e "  ${R}${bad} problem(s) found${N}"; else echo -e "  ${G}all good${N}"; fi; return 0; }
 
 fix_all(){ local f n=0; f="$(pg_file)"
   for x in "$XUI_FILE" "$f"; do [[ -f "$x" ]] && is_theme "$x" && [[ "$(stat -c %a "$x")" != 644 ]] && { chmod 644 "$x"; ok "chmod 644 $x"; n=1; }; done
   if [[ -f "$PG_ENV" ]]; then local v; v="$(env_get SUBSCRIPTION_PAGE_TEMPLATE)"
-    if [[ -n "$v" && "$v" != "subscription/index.html" ]]; then backup "$PG_ENV"; env_set SUBSCRIPTION_PAGE_TEMPLATE "subscription/index.html"; ok "SUBSCRIPTION_PAGE_TEMPLATE -> subscription/index.html"; n=1; fi
+    if [[ -z "$v" ]]; then echo "SUBSCRIPTION_PAGE_TEMPLATE=\"subscription/index.html\"" >> "$PG_ENV"; ok "added SUBSCRIPTION_PAGE_TEMPLATE"; n=1; elif [[ "$v" != "subscription/index.html" ]]; then backup "$PG_ENV"; env_set SUBSCRIPTION_PAGE_TEMPLATE "subscription/index.html"; ok "SUBSCRIPTION_PAGE_TEMPLATE -> subscription/index.html"; n=1; fi
     [[ -n "$(env_get CUSTOM_TEMPLATES_DIRECTORY)" ]] || { is_theme "$f" && { echo "CUSTOM_TEMPLATES_DIRECTORY=\"$(pg_tpl_dir)/\"" >> "$PG_ENV"; ok "added CUSTOM_TEMPLATES_DIRECTORY"; n=1; }; }
   fi
   (( n )) && { info "restart the panel to apply:  x-ui restart  /  pasarguard restart"; } || info "nothing to fix"; return 0; }
-status_box(){ load_cfg; local f v
+status_box(){ load_cfg; local f v det
   echo -e "  ${W}Panels${N}"
   v="$(theme_ver "$XUI_FILE")"; printf "  %s  %-11s " "$(if is_theme "$XUI_FILE"; then dot_on; else dot_off; fi)" "3x-ui"
-  if is_theme "$XUI_FILE"; then echo -e "${G}installed${N} ${M}${v:-?}${N}"; else echo -e "${M}not installed$([[ -d /etc/x-ui ]] || command -v x-ui >/dev/null 2>&1 && echo " · panel detected")${N}"; fi
+  if is_theme "$XUI_FILE"; then echo -e "${G}installed${N} ${M}${v:-?}${N}"
+  else det=""; { [[ -d /etc/x-ui ]] || command -v x-ui >/dev/null 2>&1; } && det=" · panel detected"; echo -e "${M}not installed${det}${N}"; fi
   f="$(pg_file)"; v="$(theme_ver "$f")"; printf "  %s  %-11s " "$(if is_theme "$f"; then dot_on; else dot_off; fi)" "PasarGuard"
-  if is_theme "$f"; then echo -e "${G}installed${N} ${M}${v:-?}${N}"; else echo -e "${M}not installed$([[ -d /opt/pasarguard ]] || command -v pasarguard >/dev/null 2>&1 && echo " · panel detected")${N}"; fi
+  if is_theme "$f"; then echo -e "${G}installed${N} ${M}${v:-?}${N}"
+  else det=""; { [[ -d /opt/pasarguard ]] || command -v pasarguard >/dev/null 2>&1; } && det=" · panel detected"; echo -e "${M}not installed${det}${N}"; fi
   echo -e "\n  ${W}Brand${N}"; kv "Title" "${PROFILE_TITLE:-${M}(panel name)${N}}"; kv "Bot" "${TELEGRAM_BOT:+@${TELEGRAM_BOT#@}}"
   kv "Renew" "${RENEW_URL:-$([[ -n $TELEGRAM_BOT ]] && echo "t.me/${TELEGRAM_BOT#@}")}"; kv "Accent" "$(swatch "${ACCENT:-}")${ACCENT:-default}"; hr; }
 
-self_update(){ local tmp; tmp="$(mktemp)"; info "updating from $BASE/nxt-sub"; fetch "${BASE}/nxt-sub" "$tmp" || die "download failed"
-  verify_sum "$tmp" nxt-sub || die "aborted"; head -1 "$tmp" | grep -q '^#!/usr/bin/env bash' || die "invalid file"; bash -n "$tmp" || die "syntax error in download"
-  install -m 755 "$tmp" /usr/local/bin/nxt-sub; cp -f /usr/local/bin/nxt-sub /usr/bin/nxt-sub 2>/dev/null; rm -f "$tmp"; ok "nxt-sub $(/usr/local/bin/nxt-sub version)"; }
+self_update(){ local tmp b got=0; tmp="$(mktemp)"; info "updating nxt-sub…"
+  for b in "${REFS[@]}"; do
+    if fetch "$b/nxt-sub" "$tmp" 2>/dev/null && [[ -s "$tmp" ]]; then ACTIVE_BASE="$b"; got=1; break; fi
+    : > "$tmp"
+  done
+  (( got )) || { rm -f "$tmp"; die "download failed"; }
+  verify_sum "$tmp" nxt-sub "$ACTIVE_BASE" || { rm -f "$tmp"; die "aborted"; }
+  head -1 "$tmp" | grep -q '^#!/usr/bin/env bash' || { rm -f "$tmp"; die "invalid file"; }; bash -n "$tmp" || { rm -f "$tmp"; die "syntax error in download"; }
+  install -m 755 "$tmp" /usr/local/bin/nxt-sub; cp -f /usr/local/bin/nxt-sub /usr/bin/nxt-sub 2>/dev/null || true
+  if [[ -d "$BUNDLE_DIR" ]]; then cp -f /usr/local/bin/nxt-sub "${BUNDLE_DIR}/nxt-sub" 2>/dev/null || true; fi
+  rm -f "$tmp"; ok "nxt-sub $(/usr/local/bin/nxt-sub version) updated"; }
 
 install_menu(){ echo -e "\n  ${W}Install / update theme${N}\n   ${B}1${N}) 3x-ui (Sanaei)   ${B}2${N}) PasarGuard   ${B}3${N}) both   ${B}0${N}) back"
   case "$(ask "  ➜ ")" in 1) install_xui;; 2) install_pg;; 3) install_xui; install_pg;; *) return 0;; esac; }
@@ -272,7 +301,7 @@ EOF
 ARGS=()
 while [[ $# -gt 0 ]]; do case "$1" in
   --file) LOCAL_FILE="${2:-}"; shift 2 2>/dev/null || shift;;
-  --ref)  REF="${2:-Themes}"; BASE="${NXT_BASE:-https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/${REF}}"; shift 2 2>/dev/null || shift;;
+  --ref)  REF="${2:-Themes}"; BASE="${NXT_BASE:-https://raw.githubusercontent.com/SiNaKeEn/NexusNet-Sub/${REF}}"; REFS=("$BASE"); shift 2 2>/dev/null || shift;;
   *) ARGS+=("$1"); shift;; esac; done
 set -- "${ARGS[@]:-}"
 key_ok(){ local k; for k in "${KEYS[@]}"; do [[ "$k" == "$1" ]] && return 0; done; return 1; }

@@ -1,4 +1,3 @@
-[Uploading CHANGELOG.md…]()
 # Changelog
 
 ## 3.6.0

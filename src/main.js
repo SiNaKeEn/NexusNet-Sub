@@ -18,12 +18,14 @@ st_on:"فعال",st_off:"غیرفعال",st_online:"آنلاین",st_full:"ات�
 g1t:"چطور وصل شوم؟",g1:["از تب «برنامه‌ها» برنامه‌ی پیشنهادی را نصب کن.","دکمه‌ی «افزودن به …» را بزن؛ یا لینک اشتراک را کپی و در برنامه Import کن.","یک سرور را انتخاب کن و وصل شو."],
 g2t:"وصل نمی‌شوم؟",g2:["اشتراک را داخل برنامه Update/Refresh کن.","ساعت و تاریخ گوشی باید درست باشد.","کانفیگ دیگری را امتحان کن.","حجم یا زمان اشتراک را بررسی کن و در صورت اتمام تمدید کن.","اگر حل نشد به پشتیبانی پیام بده."],
 dayUnit:"روز",channel:"کانال",usedPct:"٪ مصرف",leftPct:"٪ مانده",warnVolN:"حجم اشتراک رو به اتمام است",smart:"افزودن به",sec:"ثانیه",step1:"نصب برنامه",step2:"افزودن اشتراک",inst:"نصب",addSub:"افزودن",
+more:"بیشتر",cfgLoading:"در حال دریافت کانفیگ‌ها…",cfgEmpty:"کانفیگی برای نمایش نیست",cfgEmptyHint:"اگر در تنظیمات پاسارگارد گزینهٔ نمایش کانفیگ در مرورگر (Allow browser config) خاموش باشد، این لیست خالی می‌ماند.",retry:"تلاش دوباره",copySub:"کپی لینک اشتراک",
 h_full:"حجم تموم شده؛ وقت تمدیده",h_expired:"اشتراکت منقضی شده",h_off:"اشتراک غیرفعاله",h_hold:"منتظر اولین اتصال هستیم",h_soon:"فقط {n} روز تا پایان اشتراک",h_low:"فقط {p}٪ از حجم مونده",h_unl:"حجم نامحدود؛ با خیال راحت",h_ok:"{p}٪ از حجمت باقی مانده"});
 Object.assign(I.en,{renewSvc:"Renew service",life:"Lifetime",needApp:"No app installed yet?",guide:"Setup guide",copyLink:"Copy link",est:"Est. end",aLang:"Language",aTheme:"Toggle theme",qr:"Show QR",
 st_on:"Active",st_off:"Inactive",st_online:"Online",st_full:"Quota full",st_expired:"Expired",st_hold:"Waiting first connect",st_soon:"Expiring soon",delayed:"from first connect",
 g1t:"How do I connect?",g1:["Install the recommended app from the Apps tab.","Tap “Add to …”, or copy the sub link and import it in the app.","Pick a server and connect."],
 g2t:"Can't connect?",g2:["Update/Refresh the subscription inside the app.","Your phone's date and time must be correct.","Try another config.","Check quota and expiry; renew if needed.","Still stuck? Message support."],
 dayUnit:"days",channel:"Channel",usedPct:"Used %",leftPct:"Left %",down:"Download",up:"Upload",left:"Left",warnVolN:"Data quota is running low",smart:"Add to",sec:"Sec",step1:"Install app",step2:"Add subscription",inst:"Install",addSub:"Add",
+more:"More",cfgLoading:"Loading configs…",cfgEmpty:"No configs to show",cfgEmptyHint:"If PasarGuard's Allow browser config option is off, this list stays empty. Enable it in panel settings or tap retry.",retry:"Retry",copySub:"Copy sub link",
 h_full:"Quota used up — time to renew",h_expired:"Your subscription expired",h_off:"Subscription is inactive",h_hold:"Waiting for first connection",h_soon:"Only {n} days left",h_low:"Only {p}% data left",h_unl:"Unlimited data — enjoy",h_ok:"{p}% of your data left"});
 let lang=LS.g("nn_lang",CONFIG.lang==="en"?"en":"fa");if(!I[lang])lang="fa";
 const _ct=String(CONFIG.theme||"auto");
@@ -37,11 +39,28 @@ const plat=()=>{const ua=(navigator.userAgent||"").toLowerCase(),p=(navigator.pl
   if(/android/.test(ua))return"Android";if(/iphone|ipad|ipod/.test(ua)||(p==="macintel"&&navigator.maxTouchPoints>1))return"iOS";
   if(/win/.test(p)||/windows/.test(ua))return"Windows";if(/mac/.test(p))return"macOS";if(/linux/.test(p)||/linux/.test(ua))return"Linux";return""};
 const CIRC=320.44;
-const subUrl=n(TV.subUrl,location.href.split("?")[0]);
+const subUrl=n(TV.subUrl,location.href.split(/[?#]/)[0]);
 const subTitle=(String(CONFIG.profileTitle||"").trim())||n(TV.subTitle,"Subscription");
-const links=String(n(TV.links,"")).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+let links=String(n(TV.links,"")).split(/\r?\n/).map(s=>s.trim()).filter(s=>/^[a-z0-9+.-]+:\/\//i.test(s));
 const emails=String(n(TV.emails,"")).split(/[,\s]+/).filter(Boolean);
 const SPLIT=TV.split!==false;
+const PG_PLAT={android:"Android",ios:"iOS",windows:"Windows",macos:"macOS",linux:"Linux",appletv:"Apple TV",androidtv:"Android TV"};
+const PG_ICON={android:"android",ios:"apple",windows:"windows",macos:"apple",linux:"linux",appletv:"apple",androidtv:"android"};
+const platKey=p=>String(p||"").toLowerCase();
+const safeImg=u=>{u=String(u||"").trim();return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:""};
+const safeDeep=u=>{u=String(u||"").trim();return /^[a-z][a-z0-9+.-]*:\/\/[^\s"'<>]+$/i.test(u)?u:""};
+const letterBadge=n=>{let c=String(n||"").toLowerCase().replace(/[^a-z0-9]/g,"");c=({v2rayng:"v2ray",v2rayn:"v2ray",shadowrocket:"shadow"})[c]||c;return'<span class="app-badge '+esc(c)+'">'+esc(String(n||"?").slice(0,1).toUpperCase())+"</span>"};
+const panelApps=(function(){
+  if(typeof _PANEL_APPS==="undefined"||!Array.isArray(_PANEL_APPS)||!_PANEL_APPS.length)return null;
+  return _PANEL_APPS.map(a=>{const pk=platKey(a&&a.platform),d=(a&&a.description&&typeof a.description==="object")?a.description:{};
+    const dls=(Array.isArray(a&&a.download_links)?a.download_links:[]).map(x=>({name:String((x&&x.name)||""),url:safeUrl(x&&x.url),lang:String((x&&x.language&&x.language.value)||(x&&x.language)||"").toLowerCase()})).filter(x=>x.url);
+    return{n:String((a&&a.name)||"").trim(),pk,p:PG_PLAT[pk]||String((a&&a.platform)||""),icon:safeImg(a&&a.icon_url),importUrl:safeDeep(a&&a.import_url),desc:d,rec:!!(a&&a.recommended),dls}}).filter(a=>a.n&&a.pk);
+})();
+const appVisual=(a,cls)=>{const k=appKey(a.n);if(APP_ICONS[k])return appImg(a.n,cls);if(a.icon)return'<img class="'+(cls||"app-img")+'" src="'+esc(a.icon)+'" alt="" width="28" height="28" loading="lazy" decoding="async" data-fb="'+esc(a.n)+">";return letterBadge(a.n)};
+const fixAppImgs=root=>{if(!root)return;root.querySelectorAll("img[data-fb]").forEach(im=>{im.onerror=()=>{const s=document.createElement("span");s.innerHTML=letterBadge(im.dataset.fb);if(im.parentNode)im.parentNode.replaceChild(s.firstChild,im)}})};
+const appDesc=a=>{const d=a&&a.desc;if(!d)return"";const v=(lang==="fa"?(d.fa||d.en):(d.en||d.fa))||Object.values(d)[0]||"";return String(v||"")};
+const appDls=a=>{const s=(a&&a.dls?a.dls:[]).slice();s.sort((x,y)=>((x.lang===lang)?0:(x.lang==="en"?1:2))-((y.lang===lang)?0:(y.lang==="en"?1:2)));return s};
+let linksLoading=false;
 
 /* ---------- dates ---------- */
 function pdate(v){
@@ -181,8 +200,8 @@ function data(){
   const lf=num(TV.lifetime),rl=$("rowLife");if(rl){if(!SPLIT&&lf>0){rl.style.display="";$("pv8").textContent=bytes(lf)}else rl.style.display="none"}
   const es=estDays(),re=$("rowEst");
   if(es!=null){re.style.display="";$("pv7").textContent="≈ "+es+" "+t("dayUnit")}else re.style.display="none";
-  const an=String(n(TV.announce,"")).trim()||String(CONFIG.notice||"").trim(),a=$("ann");
-  if(an){a.classList.add("show");$("annTxt").textContent=an}else a.classList.remove("show");
+  const an=String(n(TV.announce,"")).trim()||String(CONFIG.notice||"").trim(),a=$("ann"),am=$("annMore"),au=safeUrl(TV.announceUrl);
+  if(an){a.classList.add("show");$("annTxt").textContent=an;if(am){if(au){am.href=au;am.textContent=t("more");am.style.display=""}else am.style.display="none"}}else{a.classList.remove("show");if(am)am.style.display="none"}
   const jU=safeUrl(TV.subJsonUrl),cU=safeUrl(TV.subClashUrl);
   $("btnFmtJson").classList.toggle("hid",!jU);$("btnFmtClash").classList.toggle("hid",!cU);
   $("btnFmtJson").textContent=t("fmtJson");$("btnFmtClash").textContent=t("fmtClash")}
@@ -206,12 +225,20 @@ function qr(txt){const svg=qrSvg(txt);if(!svg){toast("QR: too long");return}wind
 function closeQr(){$("md").classList.remove("open")}
 
 function renderQi(){
-  const U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle),cur=plat();
-  const ok=QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1);
-  const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
-  const sm=$("btnSmart");
-  if(ok.length){const f=ok[0];sm.style.display="";sm.href=mk(f);sm.innerHTML=(appImg(f.n,"app-img sm")||ic(f.i))+" "+esc(t("smart"))+" "+esc(f.n)}else sm.style.display="none";
-  $("qi").innerHTML=ok.slice(1).map(q=>'<a href="'+esc(mk(q))+'">'+(appImg(q.n,"app-img sm")||ic(q.i))+" "+esc(q.n)+"</a>").join("")}
+  const cur=plat(),curKey=platKey(cur),U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle),sm=$("btnSmart");
+  let list=[];
+  if(panelApps){
+    const mine=panelApps.filter(a=>a.importUrl&&(!curKey||a.pk===curKey));
+    const pool=(mine.length?mine:panelApps.filter(a=>a.importUrl)).slice().sort((a,b)=>(b.rec-a.rec)||a.n.localeCompare(b.n));
+    list=pool.map(a=>({n:a.n,href:a.importUrl,app:a}));
+  }else{
+    const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
+    list=QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1).map(q=>({n:q.n,href:mk(q),fi:q.i}));
+  }
+  const visual=q=>q.app?appVisual(q.app,"app-img sm"):(appImg(q.n,"app-img sm")||ic(q.fi));
+  if(list.length){const f=list[0];sm.style.display="";sm.href=f.href;sm.innerHTML=visual(f)+" "+esc(t("smart"))+" "+esc(f.n)}else sm.style.display="none";
+  $("qi").innerHTML=list.slice(1).map(q=>'<a href="'+esc(q.href)+'">'+visual(q)+" "+esc(q.n)+"</a>").join("");
+  fixAppImgs(sm);fixAppImgs($("qi"))}
 function guideHtml(tk,ik,icon,open){return'<details class="gd"'+(open?" open":"")+"><summary>"+ic(icon)+esc(t(tk))+"</summary><"+(ik==="g1"?"ol":"ul")+">"+t(ik).map(x=>"<li>"+esc(x)+"</li>").join("")+"</"+(ik==="g1"?"ol":"ul")+"></details>"}
 function renderGuide(){$("guide").innerHTML=guideHtml("g1t","g1","wand-magic-sparkles",false)+guideHtml("g2t","g2","screwdriver-wrench",false)}
 
@@ -223,9 +250,24 @@ function parseLink(l){
   try{if(proto==="vmess"){const j=JSON.parse(atob(l.slice(8).replace(/-/g,"+").replace(/_/g,"/")));net=j.net||"";sec=j.tls||""}
   else{const p=new URLSearchParams((l.split("?")[1]||"").split("#")[0]);net=p.get("type")||"";sec=p.get("security")||""}}catch(e){}
   return{proto,net,sec}}
+function parseLinksText(txt){return String(txt||"").split(/\r?\n/).map(s=>s.trim()).filter(s=>/^[a-z0-9+.-]+:\/\//i.test(s))}
+function fetchPanelLinks(force){
+  if(SPLIT)return;if(!force&&links.length)return;if(linksLoading&&!force)return;
+  const base=subUrl.replace(/\/+$/,"");if(!base){renderList();return}
+  linksLoading=true;renderList();
+  fetch(base+"/links",{cache:"no-store",headers:{"Accept":"text/plain, */*"}})
+    .then(r=>r.ok?r.text():Promise.reject(new Error("bad status")))
+    .then(txt=>{const got=parseLinksText(txt);if(got.length)links=got;linksLoading=false;renderList()})
+    .catch(()=>{linksLoading=false;renderList()})}
 function renderList(){
   const box=$("list");
-  if(!links.length){box.innerHTML='<div class="card" style="text-align:center;color:var(--mu)">'+esc(t("none"))+"</div>";return}
+  if(!links.length){
+    if(!SPLIT&&linksLoading){box.innerHTML='<div class="card empty"><span class="spinner" aria-hidden="true"></span><div class="empty-t">'+esc(t("cfgLoading"))+"</div></div>";return}
+    const hint=!SPLIT?'<div class="empty-d">'+esc(t("cfgEmptyHint"))+"</div>":"";
+    box.innerHTML='<div class="card empty"><div class="empty-ic">'+ic("server")+'</div><div class="empty-t">'+esc(SPLIT?t("none"):t("cfgEmpty"))+"</div>"+hint
+      +'<div class="empty-act"><button class="btn bp" type="button" data-empty="copy">'+ic("copy")+" "+esc(t("copySub"))+(!SPLIT?'</button><button class="btn bg" type="button" data-empty="retry">'+ic("rotate")+" "+esc(t("retry")):"")+"</button></div></div>";
+    box.querySelectorAll("[data-empty]").forEach(b=>b.onclick=()=>{if(b.dataset.empty==="copy")copy(subUrl);else fetchPanelLinks(true)});
+    return}
   box.innerHTML=links.map((l,i)=>{
     const m=parseLink(l),tags=[m.proto,m.net&&m.net!=="tcp"?m.net:"",m.sec&&m.sec!=="none"?m.sec:""].filter(Boolean).map(x=>'<span class="tag">'+esc(x.toUpperCase())+"</span>").join("");
     return'<div class="item"><div class="meta"><div class="n">'+esc(nameOf(l))+'</div><div class="tags">'+tags+"</div></div>"
@@ -233,15 +275,26 @@ function renderList(){
   box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>copy(links[+b.dataset.c]));
   box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>qr(links[+b.dataset.q]))}
 function renderApps(){
-  const cur=plat(),order=["iOS","Android","Windows","macOS","Linux"],U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle);
-  const sorted=[...APPS].sort((a,b)=>a.p===cur?-1:b.p===cur?1:order.indexOf(a.p)-order.indexOf(b.p));
-  const anyHot=sorted.some(g=>g.p===cur);
-  $("apps").innerHTML=sorted.map((g,gi)=>{const hot=g.p===cur,open=hot||(!anyHot&&gi===0);
-    const rows=g.a.map(a=>{let c=String(a.n).toLowerCase().replace(/[^a-z0-9]/g,"");c=({v2rayng:"v2ray",v2rayn:"v2ray",shadowrocket:"shadow"})[c]||c;
-      const q=QI.find(x=>x.n===a.n),add=q?'<a class="mini pri" href="'+esc(q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T))+'">'+ic("bolt")+esc(t("addSub"))+"</a>":"";
-      return'<div class="al">'+(appImg(a.n)||'<span class="app-badge '+esc(c)+'">'+esc(String(a.n).slice(0,1).toUpperCase())+"</span>")+"<span>"+esc(a.n)+"</span>"+(a.r?'<span class="t">REC</span>':"")
-        +'<span class="acts"><a class="mini" href="'+esc(a.u)+'" target="_blank" rel="noopener">'+ic("download")+esc(t("inst"))+"</a>"+add+"</span></div>"}).join("");
-    return'<div class="grp'+(hot?" hot":"")+(open?"":" collapsed")+'"><h4 role="button" tabindex="0" aria-expanded="'+open+'">'+ic(g.i)+esc(g.p)+(hot?' <span style="color:var(--p)">★</span>':"")+ic("chevron-down","chev")+'</h4><div class="gb"><div>'+rows+"</div></div></div>"}).join("");
+  const cur=plat(),curKey=platKey(cur),U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle);
+  let groups=[];
+  if(panelApps){
+    const order=["ios","android","windows","macos","linux","appletv","androidtv"];
+    const keys=[...new Set(panelApps.map(a=>a.pk))].sort((a,b)=>(a===curKey?0:b===curKey?1:0)-(b===curKey?0:a===curKey?1:0)||order.indexOf(a)-order.indexOf(b));
+    groups=keys.map(k=>({p:PG_PLAT[k]||k,pk:k,i:PG_ICON[k]||"download",a:panelApps.filter(x=>x.pk===k).slice().sort((a,b)=>(b.rec-a.rec)||a.n.localeCompare(b.n))}));
+  }else{
+    const order=["iOS","Android","Windows","macOS","Linux"];
+    groups=[...APPS].sort((a,b)=>a.p===cur?-1:b.p===cur?1:order.indexOf(a.p)-order.indexOf(b.p)).map(g=>({p:g.p,pk:platKey(g.p),i:g.i,hot:g.p===cur,a:g.a.map(a=>{
+      const q=QI.find(x=>x.n===a.n);return{n:a.n,pk:platKey(g.p),icon:"",importUrl:q?q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T):"",desc:{},rec:!!a.r,dls:a.u?[{name:"",url:a.u,lang:""}]:[],legacy:true}})}));
+  }
+  const anyHot=groups.some(g=>g.pk===curKey);
+  $("apps").innerHTML=groups.map((g,gi)=>{const hot=curKey?g.pk===curKey:!!g.hot,open=hot||(!anyHot&&gi===0);
+    const rows=g.a.map(a=>{const dl=appDls(a)[0],desc=appDesc(a);
+      const inst=dl?`<a class="mini" href="${esc(dl.url)}" target="_blank" rel="noopener">${ic("download")}${esc(t("inst"))}</a>`:"";
+      const add=a.importUrl?`<a class="mini pri" href="${esc(a.importUrl)}">${ic("bolt")}${esc(t("addSub"))}</a>`:"";
+      const nm=`<span class="al-n">${esc(a.n)}${a.rec?'<span class="t">REC</span>':""}</span>${desc?`<span class="al-d">${esc(desc)}</span>`:""}`;
+      return `<div class="al"><span class="al-ico">${appVisual(a)}</span><span class="al-tx">${nm}</span><span class="acts">${inst}${add}</span></div>`}).join("");
+    return `<div class="grp${hot?" hot":""}${open?"":" collapsed"}"><h4 role="button" tabindex="0" aria-expanded="${open}">${ic(g.i)}${esc(g.p)}${hot?' <span class="star">★</span>':""}${ic("chevron-down","chev")}</h4><div class="gb"><div>${rows}</div></div></div>`}).join("");
+  fixAppImgs($("apps"));
   $("apps").querySelectorAll(".grp>h4").forEach(h=>{const tg=()=>{const g=h.parentNode;g.classList.toggle("collapsed");h.setAttribute("aria-expanded",String(!g.classList.contains("collapsed")))};
     h.onclick=tg;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}}})}
 
@@ -275,7 +328,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeQr()});
 $("btnFmtJson").onclick=()=>{const u=safeUrl(TV.subJsonUrl);if(u)copy(u)};
 $("btnFmtClash").onclick=()=>{const u=safeUrl(TV.subClashUrl);if(u)copy(u)};
 
-applyBrand();uiTheme();uiLang();
+applyBrand();uiTheme();uiLang();fetchPanelLinks();
 if(/(^|[#&])debug/.test(location.hash)){const pre=document.createElement("pre");pre.style.cssText="position:relative;z-index:5;margin:1rem 0;padding:.8rem;border-radius:12px;background:rgba(0,0,0,.75);color:#9ef;font:11px/1.6 monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all";const o=Object.assign({},TV);o.links=links.length+" links";o.subUrl="(hidden)";pre.textContent=JSON.stringify(o,null,2);document.querySelector(".app").appendChild(pre)}
 setInterval(data,60000);
 setInterval(()=>{if(!document.hidden&&$("tab-home").classList.contains("on"))tickCountdown()},1000);

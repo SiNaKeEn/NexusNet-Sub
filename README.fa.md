@@ -1,4 +1,3 @@
-[README.fa.md](https://github.com/user-attachments/files/36380939/README.fa.md)
 <div align="center">
 
 <img src="docs/banner.png" alt="NexusNet Sub" width="100%">
