@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.2
+- **Quick add (افزودن سریع) fixed**: if the panel apps have no import link (or the panel sends no `import_url`), the page now falls back to its built-in one-tap links (Happ, Hiddify, V2Box, v2rayNG) built from your sub link. Panel deep links are validated before use, so the quick-add button is never empty.
+- **Glass orb motion**: rotating conic halo, two orbiting sparkles, a moving glass shine, a glowing dot that follows the end of the ring, and a ripple ring on tap (respects reduced motion).
+- All subscription screenshots in `docs/` were regenerated again for 3.6.2.
+
 ## 3.6.1
 - **PasarGuard page no longer shows Upload/Download**: PasarGuard reports one total number only. The stat cells now show **Used · Remaining · Total used · Daily average** (empty cells are hidden; safe for old `pgcells=xui` configs). No fake “Uploaded —” or “—%” cells appear.
 - **Text fixes (Persian)**: more formal/consistent headlines and warnings (“حجم تمام شده؛ وقت تمدید است”, “{p}٪ از حجم باقی مانده”, “درصد مصرف / درصد مانده”).

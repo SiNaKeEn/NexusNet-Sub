@@ -242,3 +242,18 @@ body,.card,.nav,.ld{transition:background-color .3s ease,border-color .25s ease,
 .vol.accent .v{color:var(--p)}
 .hero .headline .i{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--p) 55%,transparent))}
 @media(prefers-reduced-motion:reduce){.grp{animation:none}}
+/* ===== 3.6.2: glass orb motion ===== */
+.orb3d{isolation:isolate}
+.ring-wrap{z-index:1}
+.orb-halo{position:absolute;inset:-13px;border-radius:50%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 56%,color-mix(in srgb,var(--l1) 85%,transparent) 78%,transparent 100%);filter:blur(9px);opacity:.6;animation:orbSpin 6.5s linear infinite}
+.orb-spark{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;animation:orbSpin 11s linear infinite reverse}
+.orb-spark::before,.orb-spark::after{content:"";position:absolute;left:50%;top:-1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--l1),0 0 18px var(--l1);opacity:.85}
+.orb-spark::after{top:auto;bottom:-1px;width:3px;height:3px;opacity:.55}
+.orb-shine{position:absolute;inset:9%;border-radius:50%;overflow:hidden;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);background-size:260% 260%;animation:orbShine 4.6s ease-in-out infinite;mix-blend-mode:screen}
+.orb-dot{position:absolute;inset:0;pointer-events:none;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .3s ease;transform:rotate(0deg)}
+.orb-dot::before{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--l1) 45%,transparent),0 0 14px var(--l1)}
+.orb-ripple{position:absolute;inset:5%;border-radius:50%;border:2px solid color-mix(in srgb,var(--l1) 75%,transparent);pointer-events:none;animation:orbRipple .7s ease-out forwards}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbShine{0%,52%{background-position:210% 50%}100%{background-position:-70% 50%}}
+@keyframes orbRipple{from{transform:scale(.82);opacity:.85}to{transform:scale(1.32);opacity:0}}
+@media(prefers-reduced-motion:reduce){.orb-halo,.orb-spark,.orb-shine{animation:none}}

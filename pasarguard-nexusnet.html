@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark light"/>
 <meta name="theme-color" content="#020617"/>
-<!-- NexusNet-Sub v3.6.1 -->
+<!-- NexusNet-Sub v3.6.2 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2306b6d4'/%3E%3Cpath d='M8 16h16M16 8v16' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"/>
 <title>Subscription</title>
 <style>
@@ -240,6 +240,20 @@ body,.card,.nav,.ld{transition:background-color .3s ease,border-color .25s ease,
 .vol.accent .v{color:var(--p)}
 .hero .headline .i{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--p) 55%,transparent))}
 @media(prefers-reduced-motion:reduce){.grp{animation:none}}
+.orb3d{isolation:isolate}
+.ring-wrap{z-index:1}
+.orb-halo{position:absolute;inset:-13px;border-radius:50%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 56%,color-mix(in srgb,var(--l1) 85%,transparent) 78%,transparent 100%);filter:blur(9px);opacity:.6;animation:orbSpin 6.5s linear infinite}
+.orb-spark{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;animation:orbSpin 11s linear infinite reverse}
+.orb-spark::before,.orb-spark::after{content:"";position:absolute;left:50%;top:-1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--l1),0 0 18px var(--l1);opacity:.85}
+.orb-spark::after{top:auto;bottom:-1px;width:3px;height:3px;opacity:.55}
+.orb-shine{position:absolute;inset:9%;border-radius:50%;overflow:hidden;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);background-size:260% 260%;animation:orbShine 4.6s ease-in-out infinite;mix-blend-mode:screen}
+.orb-dot{position:absolute;inset:0;pointer-events:none;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .3s ease;transform:rotate(0deg)}
+.orb-dot::before{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--l1) 45%,transparent),0 0 14px var(--l1)}
+.orb-ripple{position:absolute;inset:5%;border-radius:50%;border:2px solid color-mix(in srgb,var(--l1) 75%,transparent);pointer-events:none;animation:orbRipple .7s ease-out forwards}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbShine{0%,52%{background-position:210% 50%}100%{background-position:-70% 50%}}
+@keyframes orbRipple{from{transform:scale(.82);opacity:.85}to{transform:scale(1.32);opacity:0}}
+@media(prefers-reduced-motion:reduce){.orb-halo,.orb-spark,.orb-shine{animation:none}}
 </style>
 </head>
 <body>
@@ -276,6 +290,8 @@ body,.card,.nav,.ld{transition:background-color .3s ease,border-color .25s ease,
       <div class="usage">
         <div class="ring-col">
           <div class="orb3d" id="orb">
+            <span class="orb-halo" aria-hidden="true"></span>
+            <span class="orb-spark" aria-hidden="true"></span>
             <div class="orb-shadow"></div>
             <div class="ring-wrap" id="ringWrap">
               <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
@@ -296,6 +312,8 @@ body,.card,.nav,.ld{transition:background-color .3s ease,border-color .25s ease,
                 <path id="domeT" fill="url(#liqT)" opacity=".92"/>
                 <path d="M 27 46 A 36 36 0 0 1 50 26" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>
               </svg>
+              <span class="orb-shine" aria-hidden="true"></span>
+              <span class="orb-dot" id="ringDot" aria-hidden="true"></span>
               <div class="orb-spec"></div>
               <div class="ring-center"><div class="pct" id="pctT">—</div></div>
             </div>
@@ -1452,7 +1470,7 @@ function lqSet(p,unl){LQ.tgt=unl?100:p;LQ.unl=unl;lqStart()}
     addEventListener("deviceorientation",e=>{if(e.gamma==null)return;LQ.gx=cl((e.gamma||0)/30);LQ.gy=cl(((e.beta||50)-50)/30)},{passive:true});
   document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!w)return;const r=w.getBoundingClientRect();
     LQ.gx=cl((e.clientX-(r.left+r.width/2))/(innerWidth/2));LQ.gy=cl((e.clientY-(r.top+r.height/2))/(innerHeight/2))},{passive:true});
-  const o=$("orb");if(o)o.addEventListener("click",()=>{LQ.imp=1;lqStart();vibe(8)});
+  const o=$("orb");if(o)o.addEventListener("click",()=>{LQ.imp=1;lqStart();vibe(8);const rp=document.createElement("span");rp.className="orb-ripple";rp.setAttribute("aria-hidden","true");o.appendChild(rp);rp.addEventListener("animationend",()=>rp.remove());setTimeout(()=>rp.remove(),900)});
 })();
 function levelColors(rem,unl){
   const w=$("ringWrap");if(!w)return;
@@ -1491,6 +1509,7 @@ function renderTraffic(){
     for(let i=cells.slice(0,4).length+1;i<=4;i++)setCell("c"+i,null,null,null)}
   const pc=$("pctT");if(unl){pc.textContent="∞";delete pc.dataset.v}else animNum(pc,Math.round(rem),v=>Math.round(v)+"%",1000);
   $("rTraffic").style.strokeDashoffset=String(CIRC*(1-rem/100));
+  const rd=$("ringDot");if(rd){rd.style.transform="rotate("+(rem*3.6)+"deg)";rd.style.opacity=rem>0?"1":"0"}
   $("bar").style.width=rem+"%";
   levelColors(rem,unl);lqSet(rem,unl);return{rem,unl}}
 function setMood(s){document.documentElement.setAttribute("data-mood",s.k==="bad"?"bad":"ok")}
@@ -1554,15 +1573,15 @@ function closeQr(){$("md").classList.remove("open")}
 
 function renderQi(){
   const cur=plat(),curKey=platKey(cur),U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle),sm=$("btnSmart");
+  const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
+  const builtin=()=>QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1).map(q=>({n:q.n,href:mk(q),fi:q.i}));
   let list=[];
   if(panelApps){
     const mine=panelApps.filter(a=>a.importUrl&&(!curKey||a.pk===curKey));
     const pool=(mine.length?mine:panelApps.filter(a=>a.importUrl)).slice().sort((a,b)=>(b.rec-a.rec)||a.n.localeCompare(b.n));
     list=pool.map(a=>({n:a.n,href:a.importUrl,app:a}));
-  }else{
-    const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
-    list=QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1).map(q=>({n:q.n,href:mk(q),fi:q.i}));
   }
+  if(!list.length)list=builtin();
   const visual=q=>q.app?appVisual(q.app,"app-img sm"):(appImg(q.n,"app-img sm")||ic(q.fi));
   if(list.length){const f=list[0];sm.style.display="";sm.href=f.href;sm.innerHTML=visual(f)+" "+esc(t("smart"))+" "+esc(f.n)}else sm.style.display="none";
   $("qi").innerHTML=list.slice(1).map(q=>'<a href="'+esc(q.href)+'">'+visual(q)+" "+esc(q.n)+"</a>").join("");

@@ -6,7 +6,7 @@
 
 **Beautiful, fast, CDN-free subscription pages for [3x-ui (Sanaei)](https://github.com/MHSanaei/3x-ui) and [PasarGuard](https://github.com/PasarGuard/panel)**
 
-![version](https://img.shields.io/badge/version-3.6.1-22d3ee?style=for-the-badge&labelColor=0b1220)
+![version](https://img.shields.io/badge/version-3.6.2-22d3ee?style=for-the-badge&labelColor=0b1220)
 ![panels](https://img.shields.io/badge/3x--ui%20%C2%B7%20PasarGuard-supported-2563eb?style=for-the-badge&labelColor=0b1220)
 ![cdn](https://img.shields.io/badge/CDN-none-10b981?style=for-the-badge&labelColor=0b1220)
 ![size](https://img.shields.io/badge/single%20file-~115%20KB-f59e0b?style=for-the-badge&labelColor=0b1220)
@@ -62,7 +62,7 @@
 Unzip on the server and run this inside the `NexusNet-Sub` folder:
 
 ```bash
-unzip NexusNet-Sub-3.6.1.zip
+unzip NexusNet-Sub-3.6.2.zip
 cd NexusNet-Sub
 sudo bash install.sh
 ```
@@ -107,7 +107,7 @@ It writes `subscription/index.html` inside your `CUSTOM_TEMPLATES_DIRECTORY` (de
 ```bash
 sudo nxt-sub install xui --file ./xui-nexusnet.html     # no network needed
 NXT_BASE=https://your-mirror.example/NexusNet-Sub sudo -E nxt-sub install both
-sudo nxt-sub install both --ref v3.6.1                   # pin a tag/commit
+sudo nxt-sub install both --ref v3.6.2                   # pin a tag/commit
 ```
 </details>
 
@@ -172,9 +172,9 @@ Both panels share the same layout. They differ only in the data the panel hands 
 | Stat cells | Downloaded · Uploaded · Used · Remaining | Used · Remaining · Total used · Daily average — no Upload/Download cells |
 | Status | enabled / expiry / quota | real status (`active`, `limited`, `expired`, `disabled`, `on_hold`) |
 
-> **Configs list is empty?** Version 3.6.1 automatically fetches `/links` when PasarGuard sends an empty `links` array. If it is still empty, open PasarGuard **Settings → Subscription**, turn on **Allow browser config** (and `links` under Manual subscription request), restart PasarGuard and hard-refresh the page. A **Retry** button is shown on the page too.
+> **Configs list is empty?** Version 3.6.2 automatically fetches `/links` when PasarGuard sends an empty `links` array. If it is still empty, open PasarGuard **Settings → Subscription**, turn on **Allow browser config** (and `links` under Manual subscription request), restart PasarGuard and hard-refresh the page. A **Retry** button is shown on the page too.
 >
-> **Changed the apps in PasarGuard but they do not show?** Run `pasarguard restart`, then hard-refresh. If no apps are configured in the panel, 3.6.1 shows its built-in fallback list (Happ, Hiddify, V2Box, v2rayNG…).
+> **Changed the apps in PasarGuard but they do not show?** Run `pasarguard restart`, then hard-refresh. If no apps are configured in the panel, 3.6.2 shows its built-in fallback list (Happ, Hiddify, V2Box, v2rayNG…).
 >
 > **Numbers look off on PasarGuard?** Open the subscription page with `#debug` at the end of the URL (`https://host/sub/TOKEN#debug`) to see the raw values PasarGuard sent.
 
@@ -215,11 +215,11 @@ Set them with <code>nxt-sub set renew …</code> / <code>set support …</code> 
 </details>
 
 <details><summary><b><code>nxt-sub</code> cannot be installed / install command fails.</b></summary>
-Run <code>sudo bash install.sh</code> from the extracted zip folder. Version 3.6.1 installs the bundled terminal without internet access. The online installer tries the <code>Themes</code>, <code>Template</code>, <code>main</code> and <code>master</code> branches automatically.
+Run <code>sudo bash install.sh</code> from the extracted zip folder. Version 3.6.2 installs the bundled terminal without internet access. The online installer tries the <code>Themes</code>, <code>Template</code>, <code>main</code> and <code>master</code> branches automatically.
 </details>
 
 <details><summary><b>Configs are empty on PasarGuard.</b></summary>
-Version 3.6.1 tries the <code>/links</code> endpoint by itself. If it is still empty, enable <b>Allow browser config</b> in PasarGuard's Subscription settings (plus <code>links</code> under Manual subscription request), restart the panel and hard-refresh. The page also has a Retry button.
+Version 3.6.2 tries the <code>/links</code> endpoint by itself. If it is still empty, enable <b>Allow browser config</b> in PasarGuard's Subscription settings (plus <code>links</code> under Manual subscription request), restart the panel and hard-refresh. The page also has a Retry button.
 </details>
 
 <details><summary><b>Can I uninstall?</b></summary>

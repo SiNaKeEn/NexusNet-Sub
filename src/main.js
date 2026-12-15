@@ -125,7 +125,7 @@ function lqSet(p,unl){LQ.tgt=unl?100:p;LQ.unl=unl;lqStart()}
     addEventListener("deviceorientation",e=>{if(e.gamma==null)return;LQ.gx=cl((e.gamma||0)/30);LQ.gy=cl(((e.beta||50)-50)/30)},{passive:true});
   document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!w)return;const r=w.getBoundingClientRect();
     LQ.gx=cl((e.clientX-(r.left+r.width/2))/(innerWidth/2));LQ.gy=cl((e.clientY-(r.top+r.height/2))/(innerHeight/2))},{passive:true});
-  const o=$("orb");if(o)o.addEventListener("click",()=>{LQ.imp=1;lqStart();vibe(8)});
+  const o=$("orb");if(o)o.addEventListener("click",()=>{LQ.imp=1;lqStart();vibe(8);const rp=document.createElement("span");rp.className="orb-ripple";rp.setAttribute("aria-hidden","true");o.appendChild(rp);rp.addEventListener("animationend",()=>rp.remove());setTimeout(()=>rp.remove(),900)});
 })();
 function levelColors(rem,unl){
   const w=$("ringWrap");if(!w)return;
@@ -164,6 +164,7 @@ function renderTraffic(){
     for(let i=cells.slice(0,4).length+1;i<=4;i++)setCell("c"+i,null,null,null)}
   const pc=$("pctT");if(unl){pc.textContent="∞";delete pc.dataset.v}else animNum(pc,Math.round(rem),v=>Math.round(v)+"%",1000);
   $("rTraffic").style.strokeDashoffset=String(CIRC*(1-rem/100));
+  const rd=$("ringDot");if(rd){rd.style.transform="rotate("+(rem*3.6)+"deg)";rd.style.opacity=rem>0?"1":"0"}
   $("bar").style.width=rem+"%";
   levelColors(rem,unl);lqSet(rem,unl);return{rem,unl}}
 function setMood(s){document.documentElement.setAttribute("data-mood",s.k==="bad"?"bad":"ok")}
@@ -227,15 +228,15 @@ function closeQr(){$("md").classList.remove("open")}
 
 function renderQi(){
   const cur=plat(),curKey=platKey(cur),U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle),sm=$("btnSmart");
+  const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
+  const builtin=()=>QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1).map(q=>({n:q.n,href:mk(q),fi:q.i}));
   let list=[];
   if(panelApps){
     const mine=panelApps.filter(a=>a.importUrl&&(!curKey||a.pk===curKey));
     const pool=(mine.length?mine:panelApps.filter(a=>a.importUrl)).slice().sort((a,b)=>(b.rec-a.rec)||a.n.localeCompare(b.n));
     list=pool.map(a=>({n:a.n,href:a.importUrl,app:a}));
-  }else{
-    const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
-    list=QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1).map(q=>({n:q.n,href:mk(q),fi:q.i}));
   }
+  if(!list.length)list=builtin();
   const visual=q=>q.app?appVisual(q.app,"app-img sm"):(appImg(q.n,"app-img sm")||ic(q.fi));
   if(list.length){const f=list[0];sm.style.display="";sm.href=f.href;sm.innerHTML=visual(f)+" "+esc(t("smart"))+" "+esc(f.n)}else sm.style.display="none";
   $("qi").innerHTML=list.slice(1).map(q=>'<a href="'+esc(q.href)+'">'+visual(q)+" "+esc(q.n)+"</a>").join("");

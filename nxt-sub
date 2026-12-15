@@ -2,7 +2,7 @@
 # NexusNet Sub Manager — install, brand and maintain the NexusNet subscription themes
 # for 3x-ui (Sanaei) and PasarGuard.   https://github.com/SiNaKeEn/NexusNet-Sub
 set -uo pipefail
-VERSION="3.6.1"
+VERSION="3.6.2"
 REF="${NXT_REF:-Themes}"
 BUNDLE_DIR="${NXT_LIB:-/usr/local/share/nxt-sub}"
 REFS=()

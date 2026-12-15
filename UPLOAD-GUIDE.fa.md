@@ -4,7 +4,7 @@
 
 </div>
 
-این راهنما برای آپلود نسخه‌ی **3.6.1** روی اکانت گیت‌هاب نوشته شده تا توضیحات، عکس‌ها و نصب ترمینال همه درست کار کنند.
+این راهنما برای آپلود نسخه‌ی **3.6.2** روی اکانت گیت‌هاب نوشته شده تا توضیحات، عکس‌ها و نصب ترمینال همه درست کار کنند.
 
 ---
 
@@ -25,7 +25,7 @@
 ├─ build.py · build.mjs
 ├─ src/
 ├─ docs/                ← همه‌ی عکس‌ها باید آپلود شوند
-└─ NexusNet-Sub-3.6.1.zip
+└─ NexusNet-Sub-3.6.2.zip
 ```
 
 > عکس‌های README با مسیر `docs/...` لود می‌شوند. اگر پوشه‌ی `docs` را آپلود نکنی، عکس‌ها در گیت‌هاب نمایش داده نمی‌شوند.
@@ -38,8 +38,8 @@
 2. اگر مخزن از قبل هست، واردش شو.
 3. روی **Add file ← Upload files** بزن.
 4. تمام فایل‌ها و پوشه‌های **داخل** `NexusNet-Sub` را بکش و رها کن (پوشه‌های `src` و `docs` هم باید آپلود شوند).
-5. در قسمت Commit message بنویس: `Release 3.6.1` و روی **Commit changes** بزن.
-6. مطمئن شو نام شاخه (Branch) یکی از این‌هاست: `main`، `master`، `Template` یا `Themes`. اسکریپت‌های 3.6.1 خودشان هر چهار شاخه را امتحان می‌کنند.
+5. در قسمت Commit message بنویس: `Release 3.6.2` و روی **Commit changes** بزن.
+6. مطمئن شو نام شاخه (Branch) یکی از این‌هاست: `main`، `master`، `Template` یا `Themes`. اسکریپت‌های 3.6.2 خودشان هر چهار شاخه را امتحان می‌کنند.
 
 اگر خواستی با Git آپلود کنی:
 
@@ -47,7 +47,7 @@
 cd NexusNet-Sub
 git init
 git add .
-git commit -m "NexusNet Sub 3.6.1"
+git commit -m "NexusNet Sub 3.6.2"
 git branch -M main
 git remote add origin https://github.com/USERNAME/NexusNet-Sub.git
 git push -u origin main
@@ -86,7 +86,7 @@ git push -u origin main
 | `docs/pg.png` | صفحه‌ی پاسارگارد |
 | `docs/light.png` | تم روشن |
 | `docs/apps.png` | لیست برنامه‌های پیش‌فرض |
-| `docs/apps_pg.png` | برنامه‌های پاسارگارد از تنظیمات پنل (جدید در 3.6.1) |
+| `docs/apps_pg.png` | برنامه‌های پاسارگارد از تنظیمات پنل (جدید در 3.6.2) |
 | `docs/configs.png` | بخش کانفیگ‌ها |
 | `docs/terminal_menu.png` · `docs/terminal_settings.png` | مدیر ترمینال `nxt-sub` |
 
@@ -97,10 +97,10 @@ git push -u origin main
 ## ۵) انتشار نسخه (Release)
 
 1. در گیت‌هاب برو به **Releases ← Draft a new release**.
-2. Tag: `v3.6.1` · Title: `NexusNet Sub 3.6.1`.
-3. فایل `NexusNet-Sub-3.6.1.zip` را پیوست کن.
-4. توضیحات Release را از `CHANGELOG.md` بخش 3.6.1 کپی کن.
-5. اگر می‌خواهی `--ref v3.6.1` کار کند، تگ `v3.6.1` را بساز.
+2. Tag: `v3.6.2` · Title: `NexusNet Sub 3.6.2`.
+3. فایل `NexusNet-Sub-3.6.2.zip` را پیوست کن.
+4. توضیحات Release را از `CHANGELOG.md` بخش 3.6.2 کپی کن.
+5. اگر می‌خواهی `--ref v3.6.2` کار کند، تگ `v3.6.2` را بساز.
 
 ---
 
