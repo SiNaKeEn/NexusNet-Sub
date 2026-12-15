@@ -169,7 +169,7 @@ Both panels share the same layout. They differ only in the data the panel hands 
 | | 3x-ui (Sanaei) | PasarGuard |
 |---|---|---|
 | Download / Upload | ✅ separate numbers | ❌ not reported (one total number) |
-| Stat cells | Downloaded · Uploaded · Used · Remaining | Used · Remaining · Used % · Remaining % — no Upload/Download cells |
+| Stat cells | Downloaded · Uploaded · Used · Remaining | Used · Remaining · Total used · Daily average — no Upload/Download cells |
 | Status | enabled / expiry / quota | real status (`active`, `limited`, `expired`, `disabled`, `on_hold`) |
 
 > **Configs list is empty?** Version 3.6.1 automatically fetches `/links` when PasarGuard sends an empty `links` array. If it is still empty, open PasarGuard **Settings → Subscription**, turn on **Allow browser config** (and `links` under Manual subscription request), restart PasarGuard and hard-refresh the page. A **Retry** button is shown on the page too.

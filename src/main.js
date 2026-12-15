@@ -18,14 +18,14 @@ st_on:"فعال",st_off:"غیرفعال",st_online:"آنلاین",st_full:"ات�
 g1t:"چطور وصل شوم؟",g1:["از تب «برنامه‌ها» برنامه‌ی پیشنهادی را نصب کن.","دکمه‌ی «افزودن به …» را بزن؛ یا لینک اشتراک را کپی و در برنامه Import کن.","یک سرور را انتخاب کن و وصل شو."],
 g2t:"وصل نمی‌شوم؟",g2:["اشتراک را داخل برنامه Update/Refresh کن.","ساعت و تاریخ گوشی باید درست باشد.","کانفیگ دیگری را امتحان کن.","حجم یا زمان اشتراک را بررسی کن و در صورت اتمام تمدید کن.","اگر حل نشد به پشتیبانی پیام بده."],
 dayUnit:"روز",channel:"کانال",usedPct:"درصد مصرف",leftPct:"درصد مانده",warnVolN:"حجم اشتراک در حال اتمام است",smart:"افزودن به",sec:"ثانیه",step1:"نصب برنامه",step2:"افزودن اشتراک",inst:"نصب",addSub:"افزودن",rec:"پیشنهادی",
-more:"بیشتر",idp:"شناسه",qrLong:"لینک برای QR خیلی طولانی است",cfgLoading:"در حال دریافت کانفیگ‌ها…",cfgEmpty:"کانفیگی برای نمایش نیست",cfgEmptyHint:"اگر در تنظیمات پاسارگارد گزینهٔ نمایش کانفیگ در مرورگر (Allow browser config) خاموش باشد، این لیست خالی می‌ماند.",retry:"تلاش دوباره",copySub:"کپی لینک اشتراک",
+more:"بیشتر",idp:"شناسه",lifeCell:"کل مصرف",daily:"میانگین روزانه",qrLong:"لینک برای QR خیلی طولانی است",cfgLoading:"در حال دریافت کانفیگ‌ها…",cfgEmpty:"کانفیگی برای نمایش نیست",cfgEmptyHint:"اگر در تنظیمات پاسارگارد گزینهٔ نمایش کانفیگ در مرورگر (Allow browser config) خاموش باشد، این لیست خالی می‌ماند.",retry:"تلاش دوباره",copySub:"کپی لینک اشتراک",
 h_full:"حجم تمام شده؛ وقت تمدید است",h_expired:"اشتراک منقضی شده است",h_off:"اشتراک غیرفعال است",h_hold:"در انتظار اولین اتصال",h_soon:"فقط {n} روز تا پایان اشتراک",h_low:"فقط {p}٪ از حجم مانده",h_unl:"حجم نامحدود؛ با خیال راحت",h_ok:"{p}٪ از حجم باقی مانده"});
 Object.assign(I.en,{renewSvc:"Renew service",life:"Lifetime",needApp:"No app installed yet?",guide:"Setup guide",copyLink:"Copy link",est:"Est. end",aLang:"Language",aTheme:"Toggle theme",qr:"Show QR",
 st_on:"Active",st_off:"Inactive",st_online:"Online",st_full:"Quota full",st_expired:"Expired",st_hold:"Waiting first connect",st_soon:"Expiring soon",delayed:"from first connect",
 g1t:"How do I connect?",g1:["Install the recommended app from the Apps tab.","Tap “Add to …”, or copy the sub link and import it in the app.","Pick a server and connect."],
 g2t:"Can't connect?",g2:["Update/Refresh the subscription inside the app.","Your phone's date and time must be correct.","Try another config.","Check quota and expiry; renew if needed.","Still stuck? Message support."],
 dayUnit:"days",channel:"Channel",usedPct:"Used %",leftPct:"Left %",down:"Download",up:"Upload",left:"Left",warnVolN:"Data quota is running low",smart:"Add to",sec:"Sec",step1:"Install app",step2:"Add subscription",inst:"Install",addSub:"Add",
-more:"More",idp:"ID",qrLong:"Link is too long for a QR code",cfgLoading:"Loading configs…",cfgEmpty:"No configs to show",cfgEmptyHint:"If PasarGuard's Allow browser config option is off, this list stays empty. Enable it in panel settings or tap retry.",retry:"Retry",copySub:"Copy sub link",rec:"Recommended",
+more:"More",idp:"ID",lifeCell:"Total used",daily:"Daily average",qrLong:"Link is too long for a QR code",cfgLoading:"Loading configs…",cfgEmpty:"No configs to show",cfgEmptyHint:"If PasarGuard's Allow browser config option is off, this list stays empty. Enable it in panel settings or tap retry.",retry:"Retry",copySub:"Copy sub link",rec:"Recommended",
 h_full:"Quota used up — time to renew",h_expired:"Your subscription expired",h_off:"Subscription is inactive",h_hold:"Waiting for first connection",h_soon:"Only {n} days left",h_low:"Only {p}% data left",h_unl:"Unlimited data — enjoy",h_ok:"{p}% of your data left"});
 let lang=LS.g("nn_lang",CONFIG.lang==="en"?"en":"fa");if(!I[lang])lang="fa";
 const _ct=String(CONFIG.theme||"auto");
@@ -156,9 +156,12 @@ function renderTraffic(){
   $("limit").textContent=unl?"∞":bytes(tot);
   if(SPLIT){setCell("c1","download",t("down"),d);setCell("c2","upload",t("up"),u);setCell("c3","chart-simple",t("used"),used);setCell("c4","battery-three-quarters",t("left"),unl?"∞":left,true)}
   else{/* PasarGuard reports one total number only (no download/upload split) */
-    const pu=unl?"—":Math.min(100,Math.round(used/tot*100))+"%",pl=unl?"—":Math.round(rem)+"%";
-    setCell("c1","chart-simple",t("used"),used);setCell("c2","battery-three-quarters",t("left"),unl?"∞":left,true);
-    setCell("c3","chart-simple",t("usedPct"),pu);setCell("c4","battery-three-quarters",t("leftPct"),pl)}
+    const cr=pdate(TV.created),days=cr?Math.max(1,(Date.now()-cr.getTime())/864e5):0,lf=num(TV.lifetime);
+    const cells=[["chart-simple",t("used"),used,false],["battery-three-quarters",t("left"),unl?"∞":left,true]];
+    if(lf>0)cells.push(["database",t("lifeCell"),lf,false]);
+    if(days>0&&used>0)cells.push(["signal",t("daily"),Math.round(used/days),false]);
+    cells.slice(0,4).forEach((c,i)=>setCell("c"+(i+1),c[0],c[1],c[2],c[3]));
+    for(let i=cells.slice(0,4).length+1;i<=4;i++)setCell("c"+i,null,null,null)}
   const pc=$("pctT");if(unl){pc.textContent="∞";delete pc.dataset.v}else animNum(pc,Math.round(rem),v=>Math.round(v)+"%",1000);
   $("rTraffic").style.strokeDashoffset=String(CIRC*(1-rem/100));
   $("bar").style.width=rem+"%";

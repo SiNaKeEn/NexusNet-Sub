@@ -1,12 +1,13 @@
 # Changelog
 
 ## 3.6.1
-- **PasarGuard page no longer shows Upload/Download**: PasarGuard reports one total number only. The four stat cells are now Used · Remaining · Used % · Remaining % (safe for old `pgcells=xui` configs), so no fake “Uploaded —” cell appears.
+- **PasarGuard page no longer shows Upload/Download**: PasarGuard reports one total number only. The stat cells now show **Used · Remaining · Total used · Daily average** (empty cells are hidden; safe for old `pgcells=xui` configs). No fake “Uploaded —” or “—%” cells appear.
 - **Text fixes (Persian)**: more formal/consistent headlines and warnings (“حجم تمام شده؛ وقت تمدید است”, “{p}٪ از حجم باقی مانده”, “درصد مصرف / درصد مانده”).
 - **Recommended apps tag is localized** (پیشنهادی / Recommended) instead of hard-coded `REC`.
 - **Safer app description parsing** when a panel app sends a plain string instead of a `{fa, en}` object.
 - **Safer PasarGuard date fields**: if `expire`, `online_at` or `created_at` arrives as text/number instead of a datetime, the template no longer fails; it passes the value through as-is.
 - **Layout & motion polish**: notice bar text wraps cleanly with the “More” link, hero badge wraps on narrow screens, primary stat cell gets an accent glow, app groups animate in with a short stagger, theme switches fade, and mobile browsers get a live `theme-color`.
+- **Refreshed screenshots**: all subscription screenshots in `docs/` (`pg.png`, `xui_blue.png`, `xui_unlimited.png`, `xui_red.png`, `light.png`, `apps.png`, `apps_pg.png`, `configs.png`) were regenerated from the 3.6.1 themes.
 
 ## 3.6.0
 - **PasarGuard apps now come from the panel**: reads `Settings → Subscription → Applications` (`apps`), including name, icon URL, Persian/English description, Install download link and one-tap Add link. Recommended apps are starred and shown first. The built-in list is used only when the panel has no apps.

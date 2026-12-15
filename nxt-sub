@@ -65,7 +65,7 @@ declare -A DESC=(
   [logo]="https:// image (PNG/SVG/WebP, square) shown next to the title"
   [lang]="Language for first-time visitors: fa or en (visitors can still switch)"
   [theme]="First-visit theme: auto (follow phone), dark or light"
-  [pgcells]="PasarGuard stat cells: simple = Used · Left · Used % · Left % (default; PasarGuard does not report Upload/Download separately)")
+  [pgcells]="PasarGuard stat cells: simple = Used · Remaining · Total used · Daily average (default; PasarGuard does not report Upload/Download separately)")
 
 reset_cfg_vars(){ PROFILE_TITLE=""; TELEGRAM_BOT=""; SUPPORT_URL=""; RENEW_URL=""; CHANNEL_URL=""; NOTICE=""; FOOTER=""
   ACCENT=""; LOGO_URL=""; LANG_DEFAULT="fa"; THEME_DEFAULT="auto"; PG_CELLS="simple"; }
