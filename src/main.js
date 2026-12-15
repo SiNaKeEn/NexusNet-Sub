@@ -226,17 +226,27 @@ function qrSvg(text){
 function qr(txt){const svg=qrSvg(txt);if(!svg){toast(t("qrLong"));return}window.__lastQr=txt;$("qr").innerHTML=svg;$("md").classList.add("open")}
 function closeQr(){$("md").classList.remove("open")}
 
+let qiPick={};
 function renderQi(){
   const cur=plat(),curKey=platKey(cur),U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle),sm=$("btnSmart");
   const mk=q=>q.s.replace("{U}",U).replace("{E}",U).replace("{T}",T);
-  const builtin=()=>QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1).map(q=>({n:q.n,href:mk(q),fi:q.i}));
+  const deepFor=name=>{const q=QI.find(x=>appKey(x.n)===appKey(name));return q?mk(q):""};
+  const builtin=()=>QI.filter(q=>!cur||!q.o||q.o.indexOf(cur)>-1);
+  /* Quick add: exactly two apps for the visitor's OS. Recommended panel apps come first;
+     if only one is recommended, add one random app of that OS; if none, pick two random apps. */
+  const pickTwo=(cands,key)=>{
+    if(!qiPick[key]){const rec=cands.filter(x=>x.rec),rest=cands.filter(x=>!x.rec);let pick=[];
+      if(rec.length>=2)pick=rec.slice(0,2);
+      else if(rec.length===1){pick=[rec[0]];if(rest.length)pick.push(rest[Math.floor(Math.random()*rest.length)])}
+      else{const sh=rest.slice().sort(()=>Math.random()-.5);pick=sh.slice(0,2)}
+      qiPick[key]=pick.map(x=>x.n)}
+    return qiPick[key].map(n=>cands.find(x=>x.n===n)).filter(Boolean)};
   let list=[];
   if(panelApps){
-    const mine=panelApps.filter(a=>a.importUrl&&(!curKey||a.pk===curKey));
-    const pool=(mine.length?mine:panelApps.filter(a=>a.importUrl)).slice().sort((a,b)=>(b.rec-a.rec)||a.n.localeCompare(b.n));
-    list=pool.map(a=>({n:a.n,href:a.importUrl,app:a}));
+    const cands=panelApps.filter(a=>(!curKey||a.pk===curKey)&&(a.importUrl||deepFor(a.n))).map(a=>({n:a.n,href:a.importUrl||deepFor(a.n),app:a,rec:a.rec}));
+    if(cands.length)list=pickTwo(cands,"p:"+(curKey||"all"));
   }
-  if(!list.length)list=builtin();
+  if(list.length<2)builtin().forEach(q=>{if(list.length<2&&!list.some(x=>appKey(x.n)===appKey(q.n)))list.push({n:q.n,href:mk(q),fi:q.i})});
   const visual=q=>q.app?appVisual(q.app,"app-img sm"):(appImg(q.n,"app-img sm")||ic(q.fi));
   if(list.length){const f=list[0];sm.style.display="";sm.href=f.href;sm.innerHTML=visual(f)+" "+esc(t("smart"))+" "+esc(f.n)}else sm.style.display="none";
   $("qi").innerHTML=list.slice(1).map(q=>'<a href="'+esc(q.href)+'">'+visual(q)+" "+esc(q.n)+"</a>").join("");

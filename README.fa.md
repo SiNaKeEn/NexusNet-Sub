@@ -6,7 +6,7 @@
 
 **صفحه‌ی اشتراک شیک، سریع و بدون CDN برای [3x-ui (ثنایی)](https://github.com/MHSanaei/3x-ui) و [PasarGuard (پاسارگارد)](https://github.com/PasarGuard/panel)**
 
-![version](https://img.shields.io/badge/version-3.6.2-22d3ee?style=for-the-badge&labelColor=0b1220)
+![version](https://img.shields.io/badge/version-3.6.3-22d3ee?style=for-the-badge&labelColor=0b1220)
 ![panels](https://img.shields.io/badge/3x--ui%20%C2%B7%20PasarGuard-supported-2563eb?style=for-the-badge&labelColor=0b1220)
 ![cdn](https://img.shields.io/badge/CDN-none-10b981?style=for-the-badge&labelColor=0b1220)
 ![size](https://img.shields.io/badge/single%20file-~115%20KB-f59e0b?style=for-the-badge&labelColor=0b1220)
@@ -64,7 +64,7 @@
 زیپ رو روی سرور باز کن و داخل پوشه‌ی `NexusNet-Sub` این رو بزن:
 
 ```bash
-unzip NexusNet-Sub-3.6.2.zip
+unzip NexusNet-Sub-3.6.3.zip
 cd NexusNet-Sub
 sudo bash install.sh
 ```
@@ -125,7 +125,7 @@ sudo nxt-sub install both     # هر دو
 ```bash
 sudo nxt-sub install xui --file ./xui-nexusnet.html     # بدون نیاز به اینترنت
 NXT_BASE=https://your-mirror.example/NexusNet-Sub sudo -E nxt-sub install both
-sudo nxt-sub install both --ref v3.6.2                   # ثابت کردن تگ/کامیت
+sudo nxt-sub install both --ref v3.6.3                   # ثابت کردن تگ/کامیت
 ```
 
 </details>
@@ -201,9 +201,9 @@ sudo nxt-sub set accent "#a855f7"
 | کادرهای آمار | دانلود شده · آپلود شده · مصرف‌شده · باقی‌مانده | مصرف‌شده · باقی‌مانده · کل مصرف · میانگین روزانه — بدون کادر آپلود/دانلود |
 | وضعیت | فعال / انقضا / حجم | وضعیت واقعی (`active`، `limited`، `expired`، `disabled`، `on_hold`) |
 
-> **کانفیگ‌ها خالی است؟** نسخه‌ی 3.6.2 خودش وقتی `links` خالی باشد از `/links` می‌گیرد. اگر باز خالی بود، در پنل پاسارگارد برو **Settings ← Subscription** و گزینه‌ی **Allow browser config** را روشن کن (و در Manual subscription request گزینه‌ی `links` هم روشن باشد)، پنل را ریستارت کن و صفحه را hard-refresh کن. اگر باز هم خالی بود، آدرس اشتراک را با `#debug` باز کن تا مقادیر خام را ببینی.
+> **کانفیگ‌ها خالی است؟** نسخه‌ی 3.6.3 خودش وقتی `links` خالی باشد از `/links` می‌گیرد. اگر باز خالی بود، در پنل پاسارگارد برو **Settings ← Subscription** و گزینه‌ی **Allow browser config** را روشن کن (و در Manual subscription request گزینه‌ی `links` هم روشن باشد)، پنل را ریستارت کن و صفحه را hard-refresh کن. اگر باز هم خالی بود، آدرس اشتراک را با `#debug` باز کن تا مقادیر خام را ببینی.
 >
-> **برنامه‌های پاسارگارد را عوض کردم ولی در صفحه نیست؟** بعد از ذخیره در پنل، `pasarguard restart` کن و صفحه را hard-refresh کن. اگر هیچ برنامه‌ای در پنل ست نکرده باشی، نسخه‌ی 3.6.2 لیست پیش‌فرض داخلی (Happ، Hiddify، V2Box، v2rayNG و…) را نشان می‌دهد.
+> **برنامه‌های پاسارگارد را عوض کردم ولی در صفحه نیست؟** بعد از ذخیره در پنل، `pasarguard restart` کن و صفحه را hard-refresh کن. اگر هیچ برنامه‌ای در پنل ست نکرده باشی، نسخه‌ی 3.6.3 لیست پیش‌فرض داخلی (Happ، Hiddify، V2Box، v2rayNG و…) را نشان می‌دهد.
 
 ---
 
@@ -235,11 +235,11 @@ bun build.mjs           # همان خروجی، بدون نیاز به پایت�
 </details>
 
 <details><summary><b>ترمینال <code>nxt-sub</code> نصب نمی‌شود یا دستور نصب خطا می‌دهد.</b></summary>
-از پوشه‌ی بازشده‌ی زیپ <code>sudo bash install.sh</code> را بزن؛ نسخه‌ی 3.6.2 ترمینال را از فایل کنار خودش نصب می‌کند و به اینترنت نیاز ندارد. برای نصب آنلاین هم شاخه‌های <code>Themes</code>، <code>Template</code>، <code>main</code> و <code>master</code> خودکار امتحان می‌شوند.
+از پوشه‌ی بازشده‌ی زیپ <code>sudo bash install.sh</code> را بزن؛ نسخه‌ی 3.6.3 ترمینال را از فایل کنار خودش نصب می‌کند و به اینترنت نیاز ندارد. برای نصب آنلاین هم شاخه‌های <code>Themes</code>، <code>Template</code>، <code>main</code> و <code>master</code> خودکار امتحان می‌شوند.
 </details>
 
 <details><summary><b>کانفیگ‌ها در پاسارگارد خالی است.</b></summary>
-نسخه‌ی 3.6.2 خودش مسیر <code>/links</code> را امتحان می‌کند. اگر باز خالی بود، در پنل پاسارگارد <b>Allow browser config</b> و در Manual subscription request گزینه‌ی <code>links</code> را روشن کن، ریستارت کن و صفحه را با Ctrl+F5 باز کن. دکمه‌ی «تلاش دوباره» هم در همان صفحه هست.
+نسخه‌ی 3.6.3 خودش مسیر <code>/links</code> را امتحان می‌کند. اگر باز خالی بود، در پنل پاسارگارد <b>Allow browser config</b> و در Manual subscription request گزینه‌ی <code>links</code> را روشن کن، ریستارت کن و صفحه را با Ctrl+F5 باز کن. دکمه‌ی «تلاش دوباره» هم در همان صفحه هست.
 </details>
 
 <details><summary><b>می‌شه حذفش کرد؟</b></summary>

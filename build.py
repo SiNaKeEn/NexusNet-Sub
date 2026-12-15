@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build xui-nexusnet.html and pasarguard-nexusnet.html from src/. Usage: python3 build.py"""
 import re,os,sys
-VERSION="3.6.2"
+VERSION="3.6.3"
 H=os.path.dirname(os.path.abspath(__file__));S=lambda f:open(os.path.join(H,"src",f),encoding="utf8").read()
 OLD=os.path.join(H,"src","helpers.js")  # extracted helper blocks (jalali, apps, host parsing)
 old=open(OLD,encoding="utf8").read()

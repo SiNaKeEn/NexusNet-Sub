@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join, dirname, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "3.6.2";
+const VERSION = "3.6.3";
 const H = dirname(fileURLToPath(import.meta.url));
 const S = f => readFileSync(join(H, "src", f), "utf8");
 const old = S("helpers.js");

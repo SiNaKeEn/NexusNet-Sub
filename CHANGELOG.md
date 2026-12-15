@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.3
+- **Quick add (افزودن سریع) now shows exactly two apps per OS** (Android, iOS, Windows, macOS, Linux, …):
+  - two recommended apps from PasarGuard → both are shown;
+  - one recommended app → it is shown plus one random app of the same OS;
+  - no recommended app → two random apps of the same OS;
+  - if the panel has fewer than two usable apps for that OS, the second slot is filled from the built-in list for that OS;
+  - a panel app without `import_url` still works if its name matches a built-in app (the deep link is built automatically).
+
 ## 3.6.2
 - **Quick add (افزودن سریع) fixed**: if the panel apps have no import link (or the panel sends no `import_url`), the page now falls back to its built-in one-tap links (Happ, Hiddify, V2Box, v2rayNG) built from your sub link. Panel deep links are validated before use, so the quick-add button is never empty.
 - **Glass orb motion**: rotating conic halo, two orbiting sparkles, a moving glass shine, a glowing dot that follows the end of the ring, and a ripple ring on tap (respects reduced motion).
