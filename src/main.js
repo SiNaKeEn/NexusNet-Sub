@@ -19,14 +19,30 @@ g1t:"چطور وصل شوم؟",g1:["از تب «برنامه‌ها» برنام
 g2t:"وصل نمی‌شوم؟",g2:["اشتراک را داخل برنامه Update/Refresh کن.","ساعت و تاریخ گوشی باید درست باشد.","کانفیگ دیگری را امتحان کن.","حجم یا زمان اشتراک را بررسی کن و در صورت اتمام تمدید کن.","اگر حل نشد به پشتیبانی پیام بده."],
 dayUnit:"روز",channel:"کانال",usedPct:"درصد مصرف",leftPct:"درصد مانده",warnVolN:"حجم اشتراک در حال اتمام است",smart:"افزودن به",sec:"ثانیه",step1:"نصب برنامه",step2:"افزودن اشتراک",inst:"نصب",addSub:"افزودن",rec:"پیشنهادی",
 more:"بیشتر",idp:"شناسه",lifeCell:"کل مصرف",daily:"میانگین روزانه",qrLong:"لینک برای QR خیلی طولانی است",cfgLoading:"در حال دریافت کانفیگ‌ها…",cfgEmpty:"کانفیگی برای نمایش نیست",cfgEmptyHint:"اگر در تنظیمات پاسارگارد گزینهٔ نمایش کانفیگ در مرورگر (Allow browser config) خاموش باشد، این لیست خالی می‌ماند.",retry:"تلاش دوباره",copySub:"کپی لینک اشتراک",
-h_full:"حجم تمام شده؛ وقت تمدید است",h_expired:"اشتراک منقضی شده است",h_off:"اشتراک غیرفعال است",h_hold:"در انتظار اولین اتصال",h_soon:"فقط {n} روز تا پایان اشتراک",h_low:"فقط {p}٪ از حجم مانده",h_unl:"حجم نامحدود؛ با خیال راحت",h_ok:"{p}٪ از حجم باقی مانده"});
+h_full:"حجم تمام شده؛ وقت تمدید است",h_expired:"اشتراک منقضی شده است",h_off:"اشتراک غیرفعال است",h_hold:"در انتظار اولین اتصال",h_soon:"فقط {n} روز تا پایان اشتراک",h_low:"فقط {p}٪ از حجم مانده",h_unl:"حجم نامحدود؛ با خیال راحت",h_ok:"{p}٪ از حجم باقی مانده",
+stTitle:"وضعیت اشتراک",stStatus:"وضعیت",stExpire:"تاریخ پایان",stLeft:"روزهای باقی‌مانده",noExp:"بدون انقضا",
+fcEnough:"با مصرف فعلی، حجم تا پایان اشتراک کافی است",fcSoon:"با مصرف فعلی، حجم کمتر از یک روز دیگر تمام می‌شود",fcDays:"با مصرف فعلی، حجم حدوداً {n} روز دیگر تمام می‌شود",
+searchCfg:"جستجوی کانفیگ…",grpCountry:"کشور",sortName:"الفبا",favs:"ستاره‌دار",other:"سایر",noCfg:"کانفیگی پیدا نشد",noCfgHint:"عبارت دیگری را جستجو کن یا فیلتر را بردار.",clearFilter:"نمایش همه",cfgCount:"{n} از {t} کانفیگ",favAdd:"افزودن به علاقه‌مندی‌ها",favDel:"حذف از علاقه‌مندی‌ها",favEmpty:"هنوز کانفیگی ستاره‌دار نکرده‌ای",favEmptyHint:"روی ستاره هر کانفیگ بزن تا اینجا نگه داشته شود.",
+g1_Android:["از تب «برنامه‌ها» یک برنامه اندروید مثل Happ یا v2rayNG نصب کن.","دکمه «افزودن به …» را بزن؛ یا لینک اشتراک را کپی و داخل برنامه Import کن.","یک سرور را انتخاب کن و وصل شو."],
+g1_iOS:["از تب «برنامه‌ها» یک برنامه iOS مثل Happ یا Streisand را از App Store نصب کن.","لینک اشتراک را کپی و در برنامه Import کن یا QR را اسکن کن.","یک سرور را انتخاب کن و وصل شو."],
+g1_Windows:["از تب «برنامه‌ها» یک برنامه ویندوز مثل Happ یا v2rayN نصب کن.","لینک اشتراک را کپی و در برنامه Import کن یا دکمه افزودن را بزن.","یک سرور را انتخاب کن و وصل شو."],
+g1_macOS:["از تب «برنامه‌ها» یک برنامه مک مثل Happ یا Hiddify نصب کن.","لینک اشتراک را کپی و در برنامه Import کن.","یک سرور را انتخاب کن و وصل شو."],
+g1_Linux:["از تب «برنامه‌ها» یک برنامه لینوکس مثل Happ یا Throne نصب کن.","لینک اشتراک را کپی و در برنامه Import کن.","یک سرور را انتخاب کن و وصل شو."]});
 Object.assign(I.en,{renewSvc:"Renew service",life:"Lifetime",needApp:"No app installed yet?",guide:"Setup guide",copyLink:"Copy link",est:"Est. end",aLang:"Language",aTheme:"Toggle theme",qr:"Show QR",
 st_on:"Active",st_off:"Inactive",st_online:"Online",st_full:"Quota full",st_expired:"Expired",st_hold:"Waiting first connect",st_soon:"Expiring soon",delayed:"from first connect",
 g1t:"How do I connect?",g1:["Install the recommended app from the Apps tab.","Tap “Add to …”, or copy the sub link and import it in the app.","Pick a server and connect."],
 g2t:"Can't connect?",g2:["Update/Refresh the subscription inside the app.","Your phone's date and time must be correct.","Try another config.","Check quota and expiry; renew if needed.","Still stuck? Message support."],
 dayUnit:"days",channel:"Channel",usedPct:"Used %",leftPct:"Left %",down:"Download",up:"Upload",left:"Left",warnVolN:"Data quota is running low",smart:"Add to",sec:"Sec",step1:"Install app",step2:"Add subscription",inst:"Install",addSub:"Add",
 more:"More",idp:"ID",lifeCell:"Total used",daily:"Daily average",qrLong:"Link is too long for a QR code",cfgLoading:"Loading configs…",cfgEmpty:"No configs to show",cfgEmptyHint:"If PasarGuard's Allow browser config option is off, this list stays empty. Enable it in panel settings or tap retry.",retry:"Retry",copySub:"Copy sub link",rec:"Recommended",
-h_full:"Quota used up — time to renew",h_expired:"Your subscription expired",h_off:"Subscription is inactive",h_hold:"Waiting for first connection",h_soon:"Only {n} days left",h_low:"Only {p}% data left",h_unl:"Unlimited data — enjoy",h_ok:"{p}% of your data left"});
+h_full:"Quota used up — time to renew",h_expired:"Your subscription expired",h_off:"Subscription is inactive",h_hold:"Waiting for first connection",h_soon:"Only {n} days left",h_low:"Only {p}% data left",h_unl:"Unlimited data — enjoy",h_ok:"{p}% of your data left",
+stTitle:"Subscription status",stStatus:"Status",stExpire:"Expiry date",stLeft:"Days left",noExp:"No expiry",
+fcEnough:"At your current pace, data lasts until expiry",fcSoon:"At your current pace, data runs out in under a day",fcDays:"At your current pace, data lasts about {n} more days",
+searchCfg:"Search configs…",grpCountry:"Country",sortName:"A–Z",favs:"Starred",other:"Other",noCfg:"No configs found",noCfgHint:"Try another term or clear the filter.",clearFilter:"Show all",cfgCount:"{n} of {t} configs",favAdd:"Add to favorites",favDel:"Remove from favorites",favEmpty:"No starred configs yet",favEmptyHint:"Tap the star on any config to keep it here.",
+g1_Android:["Install an Android app such as Happ or v2rayNG from the Apps tab.","Tap “Add to …”, or copy the sub link and import it in the app.","Pick a server and connect."],
+g1_iOS:["Install an iOS app such as Happ or Streisand from the App Store via the Apps tab.","Copy the sub link and import it, or scan the QR code.","Pick a server and connect."],
+g1_Windows:["Install a Windows app such as Happ or v2rayN from the Apps tab.","Copy the sub link and import it, or use the Add button.","Pick a server and connect."],
+g1_macOS:["Install a macOS app such as Happ or Hiddify from the Apps tab.","Copy the sub link and import it in the app.","Pick a server and connect."],
+g1_Linux:["Install a Linux app such as Happ or Throne from the Apps tab.","Copy the sub link and import it in the app.","Pick a server and connect."]});
 let lang=LS.g("nn_lang",CONFIG.lang==="en"?"en":"fa");if(!I[lang])lang="fa";
 const _ct=String(CONFIG.theme||"auto");
 let dark=LS.g("nn_theme","")?LS.g("nn_theme","")==="dark":(_ct==="dark"?true:_ct==="light"?false:!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches));
@@ -149,7 +165,29 @@ function setCell(id,icon,key,val,accent){
 function estDays(){
   const tot=num(TV.totalByte),used=num(TV.downloadByte)+num(TV.uploadByte),cr=pdate(TV.created);
   if(!(cr&&tot>0&&used>0&&used<tot))return null;
-  const days=Math.max(1,(Date.now()-cr.getTime())/864e5);return Math.floor((tot-used)/(used/days))}
+  const days=(Date.now()-cr.getTime())/864e5;
+  if(days<0.25)return null;
+  return Math.floor((tot-used)/(used/days))}
+function renderForecast(){
+  const el=$("forecast");if(!el)return;
+  const days=estDays(),e=expInfo(),now=Date.now();
+  if(days==null||(e.k==="date"&&e.ms<=now)){el.hidden=true;el.innerHTML="";return}
+  let key="fcDays",n=days;
+  if(e.k==="date"){const leftDays=Math.ceil((e.ms-now)/864e5);if(days>=leftDays){key="fcEnough";n=0}}
+  if(key==="fcDays"&&days<=0)key="fcSoon";
+  const txt=key==="fcDays"?t("fcDays").replace("{n}",days):t(key);
+  el.innerHTML=ic("signal")+"<span>"+esc(txt)+"</span>";
+  el.hidden=false}
+function renderStatusCard(s,e){
+  const pill=$("stStatus");
+  if(pill){pill.className="st-pill "+s.k;pill.innerHTML="<i></i><span>"+esc(s.text)+"</span>"}
+  const ex=$("stExpire"),lf=$("stLeft"),now=Date.now();
+  if(ex)ex.textContent=e.k==="date"?fmtJ(e.d):(e.k==="delayed"?t("delayed"):t("noExp"));
+  if(lf){
+    if(e.k==="date"){const d=Math.max(0,Math.ceil((e.ms-now)/864e5));lf.textContent=d+" "+t("dayUnit");lf.style.color=(d<=3&&s.k!=="bad")?"var(--wn)":""}
+    else if(e.k==="delayed"){lf.textContent=e.days+" "+t("dayUnit");lf.style.color=""}
+    else{lf.textContent="∞";lf.style.color=""}}
+  const pv5=$("pv5");if(pv5)pv5.textContent=e.k==="date"?fmtJ(e.d):(e.k==="delayed"?e.days+" "+t("dayUnit")+" "+t("delayed"):t("noExp"))}
 function renderTraffic(){
   const d=num(TV.downloadByte),u=num(TV.uploadByte),tot=num(TV.totalByte),used=d+u,unl=tot<=0,left=unl?0:Math.max(0,tot-used);
   const rem=unl?100:Math.max(0,Math.min(100,left/tot*100));
@@ -194,9 +232,7 @@ function data(){
   if(need&&ren){hr.classList.add("show");$("btnHomeRenew").href=ren}else hr.classList.remove("show");
   $("userLine").textContent=emails[0]||(t("idp")+" "+n(TV.sId,"—"));
   const tr=renderTraffic();setMood(s);setHeadline(s,tr.rem,tr.unl,e);window.__exp=e;
-  if(e.k==="date"){$("expTag").textContent=fmtJ(e.d);$("pv5").textContent=fmtJ(e.d)}
-  else if(e.k==="delayed"){$("expTag").textContent=t("delayed");$("pv5").textContent=e.days+" "+t("dayUnit")+" "+t("delayed")}
-  else{$("expTag").textContent=t("unl");$("pv5").textContent=t("unl")}
+  renderStatusCard(s,e);renderForecast();
   tickCountdown();
   $("pv1").textContent=emails[0]||"—";$("pv2").textContent=n(TV.sId,"—");$("pv3").textContent=s.text;$("pv6").textContent=fmtJT(TV.lastOnline);
   const lf=num(TV.lifetime),rl=$("rowLife");if(rl){if(!SPLIT&&lf>0){rl.style.display="";$("pv8").textContent=bytes(lf)}else rl.style.display="none"}
@@ -251,8 +287,9 @@ function renderQi(){
   if(list.length){const f=list[0];sm.style.display="";sm.href=f.href;sm.innerHTML=visual(f)+" "+esc(t("smart"))+" "+esc(f.n)}else sm.style.display="none";
   $("qi").innerHTML=list.slice(1).map(q=>'<a href="'+esc(q.href)+'">'+visual(q)+" "+esc(q.n)+"</a>").join("");
   fixAppImgs(sm);fixAppImgs($("qi"))}
-function guideHtml(tk,ik,icon,open){return'<details class="gd"'+(open?" open":"")+"><summary>"+ic(icon)+esc(t(tk))+"</summary><"+(ik==="g1"?"ol":"ul")+">"+t(ik).map(x=>"<li>"+esc(x)+"</li>").join("")+"</"+(ik==="g1"?"ol":"ul")+"></details>"}
-function renderGuide(){$("guide").innerHTML=guideHtml("g1t","g1","wand-magic-sparkles",false)+guideHtml("g2t","g2","screwdriver-wrench",false)}
+function guideHtml(tk,ik,icon,open,items,tag){const tagHtml=tag?'<span class="dev-tag">'+esc(tag)+"</span>":"";return'<details class="gd"'+(open?" open":"")+'><summary>'+ic(icon)+'<span>'+esc(t(tk))+"</span>"+tagHtml+"</summary><"+(ik==="g1"?"ol":"ul")+">"+(items||t(ik)).map(x=>"<li>"+esc(x)+"</li>").join("")+"</"+(ik==="g1"?"ol":"ul")+"></details>"}
+function renderGuide(){const cur=plat(),key=cur&&I[lang]&&typeof I[lang]["g1_"+cur]!=="undefined"?"g1_"+cur:"g1";
+  $("guide").innerHTML=guideHtml("g1t","g1","wand-magic-sparkles",false,t(key),key!=="g1"?cur:"")+guideHtml("g2t","g2","screwdriver-wrench",false)}
 
 function nameOf(link){try{
   if(link.startsWith("vmess://")){const j=JSON.parse(atob(link.slice(8).replace(/-/g,"+").replace(/_/g,"/")));return j.ps||j.add||"vmess"}
@@ -271,21 +308,60 @@ function fetchPanelLinks(force){
     .then(r=>r.ok?r.text():Promise.reject(new Error("bad status")))
     .then(txt=>{const got=parseLinksText(txt);if(got.length)links=got;linksLoading=false;renderList()})
     .catch(()=>{linksLoading=false;renderList()})}
+const CFG={q:"",mode:"country",favs:new Set(),closed:new Set()};
+try{const a=JSON.parse(LS.g("nn_favs","[]"));if(Array.isArray(a))CFG.favs=new Set(a.map(String))}catch(e){}
+const linkHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+const normTxt=s=>String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[آأإ]/g,"ا").replace(/[\u06F0-\u06F9]/g,d=>String.fromCharCode(d.charCodeAt(0)-0x6F0+48)).replace(/[\u064B-\u065F\u0670\u200c]/g," ").trim();
+const flagCode=s=>{const m=String(s||"").match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu);return m?[...m[0]].map(c=>String.fromCharCode(c.codePointAt(0)-0x1F1E6+65)).join(""):""};
+const codeFlag=c=>c==="_"?"":[...c].map(ch=>String.fromCodePoint(0x1F1E6+ch.charCodeAt(0)-65)).join("");
+const locale=()=>lang==="fa"?"fa":"en";
+const countryLabel=c=>{if(!c||c==="_")return t("other");try{const dn=new Intl.DisplayNames([locale()],{type:"region"});return dn.of(c)||c}catch(e){return c}};
+const saveFavs=()=>LS.s("nn_favs",JSON.stringify([...CFG.favs]));
+function syncCfgModes(){document.querySelectorAll(".cfg-modes .cm").forEach(b=>{const on=b.dataset.mode===CFG.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})}
 function renderList(){
-  const box=$("list");
+  const box=$("list"),inp=$("cfgSearch"),cnt=$("cfgCount");
+  if(inp){inp.placeholder=t("searchCfg");inp.setAttribute("aria-label",t("searchCfg"))}
   if(!links.length){
+    if(cnt)cnt.textContent="";
     if(!SPLIT&&linksLoading){box.innerHTML='<div class="card empty"><span class="spinner" aria-hidden="true"></span><div class="empty-t">'+esc(t("cfgLoading"))+"</div></div>";return}
     const hint=!SPLIT?'<div class="empty-d">'+esc(t("cfgEmptyHint"))+"</div>":"";
     box.innerHTML='<div class="card empty"><div class="empty-ic">'+ic("server")+'</div><div class="empty-t">'+esc(SPLIT?t("none"):t("cfgEmpty"))+"</div>"+hint
       +'<div class="empty-act"><button class="btn bp" type="button" data-empty="copy">'+ic("copy")+" "+esc(t("copySub"))+(!SPLIT?'</button><button class="btn bg" type="button" data-empty="retry">'+ic("rotate")+" "+esc(t("retry")):"")+"</button></div></div>";
     box.querySelectorAll("[data-empty]").forEach(b=>b.onclick=()=>{if(b.dataset.empty==="copy")copy(subUrl);else fetchPanelLinks(true)});
     return}
-  box.innerHTML=links.map((l,i)=>{
-    const m=parseLink(l),tags=[m.proto,m.net&&m.net!=="tcp"?m.net:"",m.sec&&m.sec!=="none"?m.sec:""].filter(Boolean).map(x=>'<span class="tag">'+esc(x.toUpperCase())+"</span>").join("");
-    return'<div class="item"><div class="meta"><div class="n">'+esc(nameOf(l))+'</div><div class="tags">'+tags+"</div></div>"
-      +'<button class="mb" type="button" data-c="'+i+'" aria-label="'+esc(t("copy"))+'">'+ic("copy")+'</button><button class="mb" type="button" data-q="'+i+'" aria-label="'+esc(t("qr"))+'">'+ic("qrcode")+"</button></div>"}).join("");
+  const q=normTxt(CFG.q);
+  const all=links.map((l,i)=>{const m=parseLink(l),name=nameOf(l),h=linkHash(l),flag=flagCode(name);
+    return{i,l,m,name,h,flag,fav:CFG.favs.has(h),search:normTxt(name+" "+countryLabel(flag)+" "+m.proto+" "+m.net+" "+m.sec)}});
+  let rows=all.filter(x=>!q||x.search.indexOf(q)>-1);
+  if(CFG.mode==="fav")rows=rows.filter(x=>x.fav);
+  if(cnt)cnt.textContent=t("cfgCount").replace("{n}",rows.length).replace("{t}",links.length);
+  const cmp=(a,b)=>(b.fav-a.fav)||a.name.localeCompare(b.name,locale());
+  const item=x=>{const tags=[x.m.proto,x.m.net&&x.m.net!=="tcp"?x.m.net:"",x.m.sec&&x.m.sec!=="none"?x.m.sec:""].filter(Boolean).map(z=>'<span class="tag">'+esc(z.toUpperCase())+"</span>").join("");
+    return'<div class="item"><div class="meta"><div class="n">'+esc(x.name)+'</div><div class="tags">'+tags+"</div></div>"
+      +'<button class="mb fav'+(x.fav?" on":"")+'" type="button" data-f="'+x.h+'" aria-label="'+esc(t(x.fav?"favDel":"favAdd"))+'" aria-pressed="'+x.fav+'">'+ic("star")+"</button>"
+      +'<button class="mb" type="button" data-c="'+x.i+'" aria-label="'+esc(t("copy"))+'">'+ic("copy")+"</button>"
+      +'<button class="mb" type="button" data-q="'+x.i+'" aria-label="'+esc(t("qr"))+'">'+ic("qrcode")+"</button></div>"};
+  if(!rows.length){
+    const favMode=CFG.mode==="fav"&&!q;
+    box.innerHTML='<div class="grp cfg-grp cfg-flat"><div class="nf">'+ic("magnifying-glass")+"<span>"+esc(t(favMode?"favEmpty":"noCfg"))+'</span><span class="nf-h">'+esc(t(favMode?"favEmptyHint":"noCfgHint"))+"</span>"
+      +(q||favMode?'<button class="btn bg" type="button" data-clear="1">'+esc(t("clearFilter"))+"</button>":"")+"</div></div>";
+  } else if(CFG.mode==="country"){
+    const map=new Map();
+    rows.forEach(x=>{const k=x.flag||"_";if(!map.has(k))map.set(k,[]);map.get(k).push(x)});
+    const keys=[...map.keys()].sort((a,b)=>{if(a==="_")return 1;if(b==="_")return -1;return countryLabel(a).localeCompare(countryLabel(b),locale())});
+    box.innerHTML=keys.map(k=>{const arr=map.get(k).slice().sort(cmp),closed=!q&&CFG.closed.has(k);
+      const flag=k==="_"?ic("globe"):'<span class="flag">'+codeFlag(k)+"</span>";
+      return'<div class="grp cfg-grp'+(closed?" collapsed":"")+'" data-g="'+k+'"><h4 role="button" tabindex="0" aria-expanded="'+(!closed)+'">'+flag+"<span>"+esc(countryLabel(k))+'</span><span class="gc">'+arr.length+"</span>"+ic("chevron-down","chev")+'</h4><div class="gb"><div>'+arr.map(item).join("")+"</div></div></div>"}).join("");
+  } else {
+    box.innerHTML='<div class="grp cfg-grp cfg-flat"><div class="gb"><div>'+rows.slice().sort(cmp).map(item).join("")+"</div></div></div>";
+  }
   box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>copy(links[+b.dataset.c]));
-  box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>qr(links[+b.dataset.q]))}
+  box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>qr(links[+b.dataset.q]));
+  box.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const h=b.dataset.f;if(CFG.favs.has(h))CFG.favs.delete(h);else CFG.favs.add(h);saveFavs();vibe(8);renderList()});
+  box.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{CFG.q="";if(CFG.mode==="fav")CFG.mode="country";if($("cfgSearch"))$("cfgSearch").value="";renderList()});
+  box.querySelectorAll(".cfg-grp>h4").forEach(h=>{const tg=()=>{const g=h.parentNode,k=g.dataset.g;if(!k)return;if(CFG.closed.has(k))CFG.closed.delete(k);else CFG.closed.add(k);g.classList.toggle("collapsed");h.setAttribute("aria-expanded",String(!g.classList.contains("collapsed")))};
+    h.onclick=tg;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}}});
+  syncCfgModes()}
 function renderApps(){
   const cur=plat(),curKey=platKey(cur),U=encodeURIComponent(subUrl),T=encodeURIComponent(subTitle);
   let groups=[];
@@ -341,6 +417,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeQr()});
 $("btnFmtJson").onclick=()=>{const u=safeUrl(TV.subJsonUrl);if(u)copy(u)};
 $("btnFmtClash").onclick=()=>{const u=safeUrl(TV.subClashUrl);if(u)copy(u)};
 
+const cfgInp=$("cfgSearch");
+if(cfgInp){const upd=()=>{CFG.q=cfgInp.value;renderList()};cfgInp.addEventListener("input",upd);cfgInp.addEventListener("search",upd)}
+document.querySelectorAll(".cfg-modes .cm").forEach(b=>b.onclick=()=>{CFG.mode=b.dataset.mode;syncCfgModes();renderList();vibe(6)});
+syncCfgModes();
 applyBrand();uiTheme();uiLang();fetchPanelLinks();
 if(/(^|[#&])debug/.test(location.hash)){const pre=document.createElement("pre");pre.style.cssText="position:relative;z-index:5;margin:1rem 0;padding:.8rem;border-radius:12px;background:rgba(0,0,0,.75);color:#9ef;font:11px/1.6 monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all";const o=Object.assign({},TV);o.links=links.length+" links";o.subUrl="(hidden)";pre.textContent=JSON.stringify(o,null,2);document.querySelector(".app").appendChild(pre)}
 setInterval(data,60000);

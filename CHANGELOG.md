@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.4
+- **Subscription status card**: the home status card now shows three facts at a glance: status (active / expiring soon / expired / inactive), expiry date (Jalali) and days left, above the live countdown.
+- **Usage forecast**: based on the daily average since creation, the page estimates how many days the remaining data lasts. If the data lasts until expiry it says so; if there is not enough data (no creation date, fresh sub, unlimited or full quota) the forecast stays hidden. Profile row stays in sync.
+- **Configs: search, grouping and favorites**: search box (normalizes Arabic ي/ك and Persian digits, matches country names), country grouping with collapsible headers and flags, A–Z mode, starred favorites saved in `localStorage`, count line, and a clear empty state with “Show all”.
+- **Per-device setup guide**: the “How do I connect?” guide now shows steps for the visitor's OS (Android, iOS, Windows, macOS, Linux) with a device tag.
+- **Visuals**: new status facts, forecast strip, config toolbar, chips and star states follow the existing cyan/blue brand; no new looping animations.
+
 ## 3.6.3
 - **Quick add (افزودن سریع) now shows exactly two apps per OS** (Android, iOS, Windows, macOS, Linux, …):
   - two recommended apps from PasarGuard → both are shown;

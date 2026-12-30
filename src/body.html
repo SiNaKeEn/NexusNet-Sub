@@ -68,6 +68,7 @@
         </div>
       </div>
       <div class="bar"><i id="bar"></i></div>
+      <div class="forecast" id="forecast" hidden></div>
       <div class="row">
         <button class="btn bp" type="button" id="btnCopy">[[i:copy]] <span data-i18n="copy"></span></button>
         <button class="btn bg" type="button" id="btnQr">[[i:qrcode]] QR</button>
@@ -75,8 +76,13 @@
       <div class="fmt"><button type="button" id="btnFmtJson" class="hid">JSON</button><button type="button" id="btnFmtClash" class="hid">Clash</button></div>
     </div>
 
-    <div class="card" id="expCard">
-      <div class="exp-hd"><span class="t">[[i:clock]] <span data-i18n="exp"></span> <span class="live"></span></span><span class="exp-tag" id="expTag">—</span></div>
+    <div class="card status-card" id="expCard">
+      <div class="exp-hd"><span class="t">[[i:shield-halved]] <span data-i18n="stTitle"></span> <span class="live"></span></span></div>
+      <div class="sf-grid">
+        <div class="sf"><span class="sf-k" data-i18n="stStatus"></span><b id="stStatus" class="st-pill"><i></i><span>—</span></b></div>
+        <div class="sf"><span class="sf-k" data-i18n="stExpire"></span><b id="stExpire">—</b></div>
+        <div class="sf sf-hl"><span class="sf-k" data-i18n="stLeft"></span><b id="stLeft">—</b></div>
+      </div>
       <div class="timers">
         <div class="timer"><div class="n" id="expD">—</div><div class="l" data-i18n="day"></div></div>
         <div class="timer"><div class="n" id="expH">—</div><div class="l" data-i18n="hour"></div></div>
@@ -98,6 +104,15 @@
 
   <div id="tab-cfg" class="tab">
     <div class="st">[[i:server]] <span data-i18n="cfg"></span></div>
+    <div class="cfg-bar">
+      <div class="cfg-search"><span class="ci">[[i:magnifying-glass]]</span><input id="cfgSearch" type="search" autocomplete="off" spellcheck="false" data-ph="searchCfg"></div>
+      <div class="cfg-modes" role="group">
+        <button type="button" class="cm on" data-mode="country">[[i:globe]] <span data-i18n="grpCountry"></span></button>
+        <button type="button" class="cm" data-mode="name">[[i:signal]] <span data-i18n="sortName"></span></button>
+        <button type="button" class="cm" data-mode="fav">[[i:star]] <span data-i18n="favs"></span></button>
+      </div>
+    </div>
+    <div id="cfgCount" class="cfg-count"></div>
     <div id="list"></div>
     <div class="row"><button class="btn bg" type="button" id="btnAll" style="grid-column:1/-1">[[i:copy]] <span data-i18n="all"></span></button></div>
   </div>
